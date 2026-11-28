@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kondackal Boat Club</title>
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <!-- Google Fonts: Oswald (Bold Display), Barlow (Clean UI), Anek Malayalam, Syne, Outfit, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6.5.2 (Enterprise Brand Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=4.6">
+</head>
+<body>
+
+  <!-- Full-viewport Cover Background Video -->
+  <div class="bg">
+    <video class="bg-video" autoplay muted loop playsinline preload="metadata">
+      <source src="assets/bg-video.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- Scroll-Snap Full Viewport Page Wrapper -->
+  <div class="page-wrapper" id="scroll-container">
+
+    <!-- HEADER (Sticky/Fixed outside scroll container so it stays across viewports) -->
+    <header class="header anim-slide-down">
+      <div class="header-container">
+        <!-- Festive Snow Cap & Snowflakes on Navbar -->
+        <div class="nav-snow-cap" aria-hidden="true"></div>
+        <span class="nav-snow-flake flake-left" aria-hidden="true">❄</span>
+        <span class="nav-snow-flake flake-mid" aria-hidden="true">❄</span>
+        <span class="nav-snow-flake flake-right" aria-hidden="true">❄</span>
+
+        <!-- Logo -->
+        <a href="#hero-section" class="logo-btn" aria-label="KBC Logo">
+          <img src="assets/kbc-logo.png" alt="Kondackal Boat Club Logo" class="logo-img" width="52" height="52">
+        </a>
+
+        <!-- Nav Pill (Desktop - 7 items) -->
+        <nav class="nav-pill-wrapper">
+          <ul class="nav-links">
+            <li><a href="#hero-section" class="nav-link active" data-target="hero-section">Home</a></li>
+            <li><a href="#about-section" class="nav-link" data-target="about-section">About</a></li>
+            <li><a href="#achievements-section" class="nav-link" data-target="achievements-section">Achievements</a></li>
+            <li><a href="#team-section" class="nav-link" data-target="team-section">Team</a></li>
+            <li><a href="#gallery-section" class="nav-link" data-target="gallery-section">Gallery</a></li>
+            <li><a href="#store-section" class="nav-link" data-target="store-section">Store</a></li>
+            <li><a href="#contact-section" class="nav-link" data-target="contact-section">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- CTA Buttons (Join & Collab - Desktop) -->
+        <div class="auth-wrapper">
+          <button class="sign-in-btn" id="join-club-btn" title="Join Kondackal Boat Club">Join Club</button>
+          <button class="collab-btn" id="collab-club-btn" title="Collaborate / Partner with Club">Collab with Club</button>
+        </div>
+
+        <!-- Burger Menu (Mobile Only) -->
+        <button class="burger-btn" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE OVERLAY & SHEET MENU -->
+    <div class="mobile-overlay hidden" id="mobile-overlay"></div>
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <nav class="mobile-nav">
+        <ul>
+          <li><a href="#hero-section" class="mobile-link active" data-target="hero-section">Home</a></li>
+          <li><a href="#about-section" class="mobile-link" data-target="about-section">About</a></li>
+          <li><a href="#achievements-section" class="mobile-link" data-target="achievements-section">Achievements</a></li>
+          <li><a href="#team-section" class="mobile-link" data-target="team-section">Team</a></li>
+          <li><a href="#gallery-section" class="mobile-link" data-target="gallery-section">Gallery</a></li>
+          <li><a href="#store-section" class="mobile-link" data-target="store-section">Store</a></li>
+          <li><a href="#contact-section" class="mobile-link" data-target="contact-section">Contact</a></li>
+        </ul>
+        <div class="mobile-cta-group">
+          <button class="mobile-sign-in-btn" id="mobile-join-btn">Join Club</button>
+          <button class="mobile-collab-btn" id="mobile-collab-btn">Collab with Club</button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- SECTION 1: HOME -->
+    <section class="section" id="hero-section" data-index="0">
+      <div class="section-content hero-content">
+        
+        <!-- Trust Row -->
+        <div class="trust-row anim" style="--d: 0.05s">
+          <div class="avatar-rings">
+            <div class="avatar-ring ring-1">
+              <div class="avatar-inner">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+            </div>
+            <div class="avatar-ring ring-2">
+              <div class="avatar-inner">
+                <i class="fa-solid fa-anchor"></i>
+              </div>
+            </div>
+            <div class="avatar-ring ring-3">
+              <div class="avatar-inner">
+                <i class="fa-solid fa-water"></i>
+              </div>
+            </div>
+          </div>
+          <div class="trust-pill">
+            <span class="trust-text">Kondackal Boat Club &bull; Nadubhagom</span>
+          </div>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="headline anim">
+          <span class="line-1">Kondackal</span>
+          <span class="line-2">Boat Club</span>
+        </h1>
+
+        <!-- Festive Advance Christmas & New Year Greetings Banner -->
+        <div class="festive-wish-banner anim" style="--d: 0.22s">
+          <div class="festive-badge-glow">
+            <span class="festive-emoji">🎄</span>
+            <span class="festive-sparkle-star">✨</span>
+          </div>
+          <div class="festive-wish-content">
+            <div class="festive-wish-title">Advance Merry Christmas & Happy New Year 2027!</div>
+            <div class="festive-wish-ml">ഏവർക്കും ഹൃദയം നിറഞ്ഞ ക്രിസ്മസ് - പുതുവത്സരാശംസകൾ</div>
+            <div class="festive-wish-tag">Season of Joy, Peace & Championship Victories &bull; Kondackal Boat Club</div>
+          </div>
+          <div class="festive-badge-glow">
+            <span class="festive-sparkle-star">⭐</span>
+            <span class="festive-emoji">🎅</span>
+          </div>
+        </div>
+
+        <!-- Subheadline -->
+        <p class="subhead anim" style="--d: 0.28s">
+          Official racing team of Kondackal Boat Club, Nadubhagom. Carrying forward Kerala's proud Vallam Kali tradition with passion, teamwork, and discipline.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="cta-group anim" style="--d: 0.40s">
+          <a href="#about-section" class="cta-btn primary-btn">
+            About Us
+          </a>
+          <a href="#gallery-section" class="cta-btn secondary-btn">
+            Watch Highlights
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+            <!-- SECTION 2: ABOUT (CLEAN OPEN PROFILE - NO BOX CONTAINERS) -->
+    <section class="section" id="about-section" data-index="1">
+      <div class="section-content about-content">
+        
+        <div class="section-header">
+          <div class="about-lead-badge anim" style="--d: 0.05s">
+            <i class="fa-solid fa-water"></i>
+            <span>Official Club Profile &bull; സ്ഥാപിതം 2024</span>
+          </div>
+          <h2 class="section-title anim" style="--d: 0.1s">Who We Are</h2>
+          <p class="section-subtitle anim" style="--d: 0.15s">Tradition. Teamwork. Victory. &bull; Nadubhagom, Champakulam</p>
+        </div>
+
+        <!-- Open Elegant About Layout (Zero Box Containers) -->
+        <div class="about-open-wrapper anim" style="--d: 0.2s">
+          <!-- Lead Intro Prose -->
+          <p class="about-lead-prose">
+            <a href="https://www.google.com/search?kgmid=%2Fg%2F11xlyqfmcz" target="_blank" class="about-entity-link" title="View Google Knowledge Panel">Kondackal Boat Club</a> (also known as <em>Kondackal Boat Club Nadubhagam</em> or <em>KBC</em>) is a traditional rowing and boat race club based in the <strong>Nadubhagom / Champakulam</strong> area of Alappuzha district, Kerala. Established in <strong>2024</strong>, the club competes in Kerala's prestigious <strong>Vallamkali</strong> (traditional boat races).
+          </p>
+
+          <!-- Open Club Profile Specs (Borderless & Unboxed) -->
+          <div class="about-specs-row">
+            <div class="about-spec-col">
+              <span class="spec-label"><i class="fa-solid fa-location-dot"></i> Base & Location</span>
+              <span class="spec-val">Nadubhagom / Champakulam, Alappuzha, Kerala</span>
+            </div>
+            <div class="about-spec-divider"></div>
+            <div class="about-spec-col">
+              <span class="spec-label"><i class="fa-solid fa-calendar-check"></i> Established</span>
+              <span class="spec-val">2024 (Debut Season Champions)</span>
+            </div>
+            <div class="about-spec-divider"></div>
+            <div class="about-spec-col">
+              <span class="spec-label"><i class="fa-solid fa-trophy"></i> Racing Focus</span>
+              <span class="spec-val">Vallamkali &bull; Veppu Grade &bull; CBL & Karumady</span>
+            </div>
+          </div>
+
+          <!-- Verified Presence Chips (Open Floating Badges) -->
+          <div class="about-presence-bar">
+            <span class="presence-label"><i class="fa-solid fa-circle-check"></i> Verified Online Presence:</span>
+            <div class="presence-chips-wrap">
+              <a href="https://www.google.com/search?kgmid=%2Fg%2F11xlyqfmcz" target="_blank" class="presence-chip google-chip" title="Google Knowledge Graph">
+                <i class="fa-brands fa-google"></i> Google Knowledge
+              </a>
+              <a href="https://www.justdial.com/Alappuzha/Kondackal-Boat-Club-Champakulam/0477PX477-X477-250909205538-G7Y1_BZDET" target="_blank" class="presence-chip justdial-chip" title="Justdial Verified Listing">
+                <i class="fa-solid fa-check"></i> Justdial Verified
+              </a>
+              <a href="https://www.facebook.com/p/Kondackal-Boat-Club-Nadubhagam-61561408988415/" target="_blank" class="presence-chip fb-chip" title="Facebook Official Page">
+                <i class="fa-brands fa-facebook"></i> Facebook
+              </a>
+              <a href="https://www.instagram.com/kbc_nadubhagom/" target="_blank" class="presence-chip insta-chip" title="Instagram Official Page">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="about-actions-row">
+            <a href="https://en.wikipedia.org/wiki/Vallam_kali" target="_blank" class="about-action-btn primary">
+              <span>Learn About Vallam Kali</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://www.google.com/search?kgmid=%2Fg%2F11xlyqfmcz" target="_blank" class="about-action-btn secondary">
+              <i class="fa-brands fa-google"></i>
+              <span>View Google Profile</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: 2026 SEASON ACHIEVEMENTS (18 RACES) -->
+    <section class="section achievements-section" id="achievements-section" data-index="2">
+      <span id="achievement-1" style="position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none;"></span>
+      <div class="section-content achievements-content">
+        
+        <div class="section-header">
+          <div class="season-badge anim" style="--d: 0.05s">
+            <span class="badge-dot"></span>
+            <span>കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബ് • 2026 Racing Season</span>
+          </div>
+          <h2 class="section-title anim" style="--d: 0.1s">2026 Achievements</h2>
+          <p class="section-subtitle anim" style="--d: 0.15s">കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബിന്റെ 2026 സീസണിലെ മത്സര നേട്ടങ്ങൾ &bull; Kondackal Boat Club 2026 Season Records</p>
+        </div>
+
+        <!-- Interactive River Race Track (Snake Boat rows to each achievement) -->
+        <div class="river-arena anim" style="--d: 0.2s">
+          <div class="river-water-track" id="river-water-track">
+            <!-- River Flow Water Layer -->
+            <div class="river-water-glow"></div>
+            
+                        <!-- Traditional Kerala Snake Boat (Forward Rowing Towards Victory) -->
+            <div class="snake-boat-wrapper" id="snake-boat" style="left: 10.0%;">
+              <svg class="snake-boat-svg" viewBox="0 0 300 65" fill="none">
+                <!-- Water Wake / Splash Behind Stern -->
+                <path d="M 12,48 C 4,50 -4,53 -8,55" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M 16,52 C 8,55 0,58 -6,60" stroke="rgba(56,189,248,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+                
+                <!-- Sleek Traditional Chundan Hull (Stern at x=25, Prow at x=285) -->
+                <path d="M 25,44 C 120,49 220,49 285,46 L 280,50 C 215,55 115,55 20,48 Z" fill="#030816" stroke="#facc15" stroke-width="2.2"/>
+                
+                <!-- Golden Hull Accent Lines -->
+                <path d="M 26,46 C 120,51 220,51 278,48" stroke="#facc15" stroke-width="1.6"/>
+                <path d="M 32,48 C 120,53 220,53 270,50" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="4,5"/>
+                
+                <!-- High Majestic Stern (Amaram / Tail) on the Left -->
+                <path d="M 25,44 C 12,42 8,28 10,14 C 12,2 18,-4 20,4 C 22,14 16,32 30,44" stroke="#facc15" stroke-width="3" fill="#030816" stroke-linecap="round"/>
+                <path d="M 18,36 C 13,28 13,18 16,10" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Gold Sphere Finial on Stern -->
+                <circle cx="20" cy="4" r="4" fill="#facc15"/>
+                <!-- KBC Red & Gold Pennant Flag on Stern -->
+                <polygon points="20,4 6,0 18,10" fill="#ef4444"/>
+                
+                <!-- Sharp Prow (Aniyan / Bow) on the Right Cutting Water -->
+                <path d="M 285,46 C 292,44 298,40 295,38 C 292,36 286,42 280,44 Z" fill="#facc15" stroke="#facc15" stroke-width="1"/>
+                <circle cx="295" cy="39" r="2.5" fill="#facc15"/>
+                
+                <!-- Rowers with White Headbands (Kettu) -->
+                <g class="rowers" opacity="0.95">
+                  <circle cx="55" cy="39" r="3.2" fill="#ffffff" /><path d="M 52,38 Q 55,36 58,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="75" cy="39" r="3.2" fill="#ffffff" /><path d="M 72,38 Q 75,36 78,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="95" cy="39" r="3.2" fill="#ffffff" /><path d="M 92,38 Q 95,36 98,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="115" cy="39" r="3.2" fill="#ffffff" /><path d="M 112,38 Q 115,36 118,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="135" cy="39" r="3.2" fill="#ffffff" /><path d="M 132,38 Q 135,36 138,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="155" cy="39" r="3.2" fill="#ffffff" /><path d="M 152,38 Q 155,36 158,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="175" cy="39" r="3.2" fill="#ffffff" /><path d="M 172,38 Q 175,36 178,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="195" cy="39" r="3.2" fill="#ffffff" /><path d="M 192,38 Q 195,36 198,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="215" cy="39" r="3.2" fill="#ffffff" /><path d="M 212,38 Q 215,36 218,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="235" cy="39" r="3.2" fill="#ffffff" /><path d="M 232,38 Q 235,36 238,38" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="255" cy="39" r="3.2" fill="#ffffff" /><path d="M 252,38 Q 255,36 258,38" stroke="#facc15" stroke-width="1.5"/>
+                </g>
+                
+                <!-- Synchronized Animated Oars (Dipping forward into water) -->
+                <g class="oar-group">
+                  <g class="oar" style="transform-origin: 55px 43px;"><line x1="55" y1="43" x2="62" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="60,59 64,59 63,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 75px 43px;"><line x1="75" y1="43" x2="82" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="80,59 84,59 83,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 95px 43px;"><line x1="95" y1="43" x2="102" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="100,59 104,59 103,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 115px 43px;"><line x1="115" y1="43" x2="122" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="120,59 124,59 123,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 135px 43px;"><line x1="135" y1="43" x2="142" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="140,59 144,59 143,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 155px 43px;"><line x1="155" y1="43" x2="162" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="160,59 164,59 163,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 175px 43px;"><line x1="175" y1="43" x2="182" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="180,59 184,59 183,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 195px 43px;"><line x1="195" y1="43" x2="202" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="200,59 204,59 203,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 215px 43px;"><line x1="215" y1="43" x2="222" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="220,59 224,59 223,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 235px 43px;"><line x1="235" y1="43" x2="242" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="240,59 244,59 243,62" fill="#facc15" /></g>
+                  <g class="oar" style="transform-origin: 255px 43px;"><line x1="255" y1="43" x2="262" y2="59" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><polygon points="260,59 264,59 263,62" fill="#facc15" /></g>
+                </g>
+              </svg>
+              <!-- Water Wake / Splash -->
+              <div class="boat-wake"></div>
+            </div>
+
+                                    <!-- River Milestones (18 Clickable Buoys along the river, 10% to 90%) -->
+            <div class="river-buoys-track" id="river-buoys-track">
+              <button type="button" class="river-buoy buoy-gold active" data-race-idx="0" style="left: 10.0%;" title="Race 1: മൂലം 🥇">
+                <span class="buoy-badge">🥇</span>
+                <span class="buoy-label">1</span>
+              </button>
+              <button type="button" class="river-buoy buoy-gold" data-race-idx="1" style="left: 14.7%;" title="Race 2: കരുമാടി 🥇">
+                <span class="buoy-badge">🥇</span>
+                <span class="buoy-label">2</span>
+              </button>
+              <button type="button" class="river-buoy buoy-silver" data-race-idx="2" style="left: 19.4%;" title="Race 3: NTBR 🥈">
+                <span class="buoy-badge">🥈</span>
+                <span class="buoy-label">3</span>
+              </button>
+              <button type="button" class="river-buoy buoy-bronze" data-race-idx="3" style="left: 24.1%;" title="Race 4: മാന്നാർ 🥉">
+                <span class="buoy-badge">🥉</span>
+                <span class="buoy-label">4</span>
+              </button>
+              <button type="button" class="river-buoy buoy-silver" data-race-idx="4" style="left: 28.8%;" title="Race 5: അപ്പർ കുട്ടനാട് 🥈">
+                <span class="buoy-badge">🥈</span>
+                <span class="buoy-label">5</span>
+              </button>
+              <button type="button" class="river-buoy buoy-gold" data-race-idx="5" style="left: 33.5%;" title="Race 6: കന്നേറ്റി 🥇">
+                <span class="buoy-badge">🥇</span>
+                <span class="buoy-label">6</span>
+              </button>
+              <button type="button" class="river-buoy buoy-five" data-race-idx="6" style="left: 38.2%;" title="Race 7: ആറന്മുള 5️⃣">
+                <span class="buoy-badge">5️⃣</span>
+                <span class="buoy-label">7</span>
+              </button>
+              <button type="button" class="river-buoy buoy-silver" data-race-idx="7" style="left: 42.9%;" title="Race 8: ആനപ്രമ്പാൽ 🥈">
+                <span class="buoy-badge">🥈</span>
+                <span class="buoy-label">8</span>
+              </button>
+              <button type="button" class="river-buoy buoy-gold" data-race-idx="8" style="left: 47.6%;" title="Race 9: അരീത്തോട് 🥇">
+                <span class="buoy-badge">🥇</span>
+                <span class="buoy-label">9</span>
+              </button>
+              <button type="button" class="river-buoy buoy-gold" data-race-idx="9" style="left: 52.4%;" title="Race 10: കിടങ്ങറ 🥇">
+                <span class="buoy-badge">🥇</span>
+                <span class="buoy-label">10</span>
+              </button>
+              <button type="button" class="river-buoy buoy-silver" data-race-idx="10" style="left: 57.1%;" title="Race 11: ചെന്നിത്തല 🥈">
+                <span class="buoy-badge">🥈</span>
+                <span class="buoy-label">11</span>
+              </button>
+              <button type="button" class="river-buoy buoy-gold" data-race-idx="11" style="left: 61.8%;" title="Race 12: കല്ലട 🥇">
+                <span class="buoy-badge">🥇</span>
+                <span class="buoy-label">12</span>
+              </button>
+              <button type="button" class="river-buoy buoy-silver" data-race-idx="12" style="left: 66.5%;" title="Race 13: അമർ ജവാൻ 🥈">
+                <span class="buoy-badge">🥈</span>
+                <span class="buoy-label">13</span>
+              </button>
+              <button type="button" class="river-buoy buoy-gold" data-race-idx="13" style="left: 71.2%;" title="Race 14: എടത്വ 🥇">
+                <span class="buoy-badge">🥇</span>
+                <span class="buoy-label">14</span>
+              </button>
+              <button type="button" class="river-buoy buoy-five" data-race-idx="14" style="left: 75.9%;" title="Race 15: പിറവം 5️⃣">
+                <span class="buoy-badge">5️⃣</span>
+                <span class="buoy-label">15</span>
+              </button>
+              <button type="button" class="river-buoy buoy-bronze" data-race-idx="15" style="left: 80.6%;" title="Race 16: തായങ്കരി 🥉">
+                <span class="buoy-badge">🥉</span>
+                <span class="buoy-label">16</span>
+              </button>
+              <button type="button" class="river-buoy buoy-silver" data-race-idx="16" style="left: 85.3%;" title="Race 17: താഴത്തങ്ങാടി 🥈">
+                <span class="buoy-badge">🥈</span>
+                <span class="buoy-label">17</span>
+              </button>
+              <button type="button" class="river-buoy buoy-silver" data-race-idx="17" style="left: 90.0%;" title="Race 18: കൈനകരി 🥈">
+                <span class="buoy-badge">🥈</span>
+                <span class="buoy-label">18</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- River Control Bar -->
+          <div class="river-controls">
+            <button type="button" class="race-nav-btn" id="prev-race-btn" title="Previous Race" aria-label="Previous Race">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="race-play-btn" id="play-season-btn">
+              <i class="fa-solid fa-play"></i>
+              <span>Start 2026 Season Race</span>
+            </button>
+            <button type="button" class="race-nav-btn" id="next-race-btn" title="Next Race" aria-label="Next Race">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="active-race-indicator" id="active-race-indicator">
+              <span class="active-race-pill">Race 1: മൂലം 🥇</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Pills for 2026 Races -->
+        <div class="race-filters anim" style="--d: 0.25s">
+          <button type="button" class="race-filter-chip active" data-filter="all">All Races</button>
+          <button type="button" class="race-filter-chip" data-filter="gold">🥇 Champions</button>
+          <button type="button" class="race-filter-chip" data-filter="silver">🥈 Runners-Up</button>
+          <button type="button" class="race-filter-chip" data-filter="bronze">🥉 3rd Place</button>
+          <button type="button" class="race-filter-chip" data-filter="five">5️⃣ 5th Place</button>
+        </div>
+
+        <!-- 18 Interactive 2026 Race Cards (Clicking any card moves the boat!) -->
+        <div class="races-scroll-container anim" id="races-scroll-container" style="--d: 0.3s">
+          <!-- Race Card 1: മൂലം -->
+          <div class="race-card card-gold active" data-race-idx="0" data-medal-type="gold">
+            <div class="race-card-header">
+              <span class="race-num-badge">#1</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 29/07/2026</span>
+              <span class="race-medal-icon">🥇</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">മൂലം</h3>
+              <p class="race-name-en">Moolam Jalolsavam, Champakulam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-gold">
+                <span>🥇 ഒന്നാം സ്ഥാനം • Winner / Champions</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to മൂലം">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 2: കരുമാടി -->
+          <div class="race-card card-gold" data-race-idx="1" data-medal-type="gold">
+            <div class="race-card-header">
+              <span class="race-num-badge">#2</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 16/08/2026</span>
+              <span class="race-medal-icon">🥇</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">കരുമാടി</h3>
+              <p class="race-name-en">Karumadi Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-gold">
+                <span>🥇 ഒന്നാം സ്ഥാനം • Winner / Champions</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to കരുമാടി">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 3: NTBR -->
+          <div class="race-card card-silver" data-race-idx="2" data-medal-type="silver">
+            <div class="race-card-header">
+              <span class="race-num-badge">#3</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 22/08/2026</span>
+              <span class="race-medal-icon">🥈</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">NTBR</h3>
+              <p class="race-name-en">Nehru Trophy Boat Race, Punnamada</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-silver">
+                <span>🥈 രണ്ടാം സ്ഥാനം • Runner-Up</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to NTBR">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 4: മാന്നാർ -->
+          <div class="race-card card-bronze" data-race-idx="3" data-medal-type="bronze">
+            <div class="race-card-header">
+              <span class="race-num-badge">#4</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 24/08/2026</span>
+              <span class="race-medal-icon">🥉</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">മാന്നാർ</h3>
+              <p class="race-name-en">Mannar Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-bronze">
+                <span>🥉 മൂന്നാം സ്ഥാനം • 3rd Place</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to മാന്നാർ">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 5: അപ്പർ കുട്ടനാട് -->
+          <div class="race-card card-silver" data-race-idx="4" data-medal-type="silver">
+            <div class="race-card-header">
+              <span class="race-num-badge">#5</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 25/08/2026</span>
+              <span class="race-medal-icon">🥈</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">അപ്പർ കുട്ടനാട്</h3>
+              <p class="race-name-en">Upper Kuttanad Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-silver">
+                <span>🥈 രണ്ടാം സ്ഥാനം • Runner-Up</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to അപ്പർ കുട്ടനാട്">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 6: കന്നേറ്റി -->
+          <div class="race-card card-gold" data-race-idx="5" data-medal-type="gold">
+            <div class="race-card-header">
+              <span class="race-num-badge">#6</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 28/08/2026</span>
+              <span class="race-medal-icon">🥇</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">കന്നേറ്റി</h3>
+              <p class="race-name-en">Kannetti Jalolsavam, Karunagappally</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-gold">
+                <span>🥇 ഒന്നാം സ്ഥാനം • Winner / Champions</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to കന്നേറ്റി">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 7: ആറന്മുള -->
+          <div class="race-card card-five" data-race-idx="6" data-medal-type="five">
+            <div class="race-card-header">
+              <span class="race-num-badge">#7</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 30/08/2026</span>
+              <span class="race-medal-icon">5️⃣</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">ആറന്മുള</h3>
+              <p class="race-name-en">Aranmula Uthrattathi Vallamkali</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-five">
+                <span>5️⃣ അഞ്ചാം സ്ഥാനം • 5th Place</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to ആറന്മുള">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 8: ആനപ്രമ്പാൽ -->
+          <div class="race-card card-silver" data-race-idx="7" data-medal-type="silver">
+            <div class="race-card-header">
+              <span class="race-num-badge">#8</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 05/09/2026</span>
+              <span class="race-medal-icon">🥈</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">ആനപ്രമ്പാൽ</h3>
+              <p class="race-name-en">Anaprampal Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-silver">
+                <span>🥈 രണ്ടാം സ്ഥാനം • Runner-Up</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to ആനപ്രമ്പാൽ">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 9: അരീത്തോട് -->
+          <div class="race-card card-gold" data-race-idx="8" data-medal-type="gold">
+            <div class="race-card-header">
+              <span class="race-num-badge">#9</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 12/09/2026</span>
+              <span class="race-medal-icon">🥇</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">അരീത്തോട്</h3>
+              <p class="race-name-en">Areethodu Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-gold">
+                <span>🥇 ഒന്നാം സ്ഥാനം • Winner / Champions</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to അരീത്തോട്">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 10: കിടങ്ങറ -->
+          <div class="race-card card-gold" data-race-idx="9" data-medal-type="gold">
+            <div class="race-card-header">
+              <span class="race-num-badge">#10</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 13/09/2026</span>
+              <span class="race-medal-icon">🥇</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">കിടങ്ങറ</h3>
+              <p class="race-name-en">Kidangara Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-gold">
+                <span>🥇 ഒന്നാം സ്ഥാനം • Winner / Champions</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to കിടങ്ങറ">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 11: ചെന്നിത്തല -->
+          <div class="race-card card-silver" data-race-idx="10" data-medal-type="silver">
+            <div class="race-card-header">
+              <span class="race-num-badge">#11</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 20/09/2026</span>
+              <span class="race-medal-icon">🥈</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">ചെന്നിത്തല</h3>
+              <p class="race-name-en">Chennithala Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-silver">
+                <span>🥈 രണ്ടാം സ്ഥാനം • Runner-Up</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to ചെന്നിത്തല">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 12: കല്ലട -->
+          <div class="race-card card-gold" data-race-idx="11" data-medal-type="gold">
+            <div class="race-card-header">
+              <span class="race-num-badge">#12</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 23/09/2026</span>
+              <span class="race-medal-icon">🥇</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">കല്ലട</h3>
+              <p class="race-name-en">Kallada Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-gold">
+                <span>🥇 ഒന്നാം സ്ഥാനം • Winner / Champions</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to കല്ലട">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 13: അമർ ജവാൻ -->
+          <div class="race-card card-silver" data-race-idx="12" data-medal-type="silver">
+            <div class="race-card-header">
+              <span class="race-num-badge">#13</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 27/09/2026</span>
+              <span class="race-medal-icon">🥈</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">അമർ ജവാൻ</h3>
+              <p class="race-name-en">Amar Jawan Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-silver">
+                <span>🥈 രണ്ടാം സ്ഥാനം • Runner-Up</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to അമർ ജവാൻ">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 14: എടത്വ -->
+          <div class="race-card card-gold" data-race-idx="13" data-medal-type="gold">
+            <div class="race-card-header">
+              <span class="race-num-badge">#14</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 04/09/2026</span>
+              <span class="race-medal-icon">🥇</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">എടത്വ</h3>
+              <p class="race-name-en">Edathua Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-gold">
+                <span>🥇 ഒന്നാം സ്ഥാനം • Winner / Champions</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to എടത്വ">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 15: പിറവം -->
+          <div class="race-card card-five" data-race-idx="14" data-medal-type="five">
+            <div class="race-card-header">
+              <span class="race-num-badge">#15</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 17/10/2026</span>
+              <span class="race-medal-icon">5️⃣</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">പിറവം</h3>
+              <p class="race-name-en">Piravom Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-five">
+                <span>5️⃣ അഞ്ചാം സ്ഥാനം • 5th Place</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to പിറവം">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 16: തായങ്കരി -->
+          <div class="race-card card-bronze" data-race-idx="15" data-medal-type="bronze">
+            <div class="race-card-header">
+              <span class="race-num-badge">#16</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 18/10/2026</span>
+              <span class="race-medal-icon">🥉</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">തായങ്കരി</h3>
+              <p class="race-name-en">Thayankari Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-bronze">
+                <span>🥉 മൂന്നാം സ്ഥാനം • 3rd Place</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to തായങ്കരി">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 17: താഴത്തങ്ങാടി -->
+          <div class="race-card card-silver" data-race-idx="16" data-medal-type="silver">
+            <div class="race-card-header">
+              <span class="race-num-badge">#17</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 24/10/2026</span>
+              <span class="race-medal-icon">🥈</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">താഴത്തങ്ങാടി</h3>
+              <p class="race-name-en">Thazhathangadi Jalolsavam, Kottayam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-silver">
+                <span>🥈 രണ്ടാം സ്ഥാനം • Runner-Up</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to താഴത്തങ്ങാടി">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+          <!-- Race Card 18: കൈനകരി -->
+          <div class="race-card card-silver" data-race-idx="17" data-medal-type="silver">
+            <div class="race-card-header">
+              <span class="race-num-badge">#18</span>
+              <span class="race-date"><i class="fa-regular fa-calendar"></i> 07/11/2026</span>
+              <span class="race-medal-icon">🥈</span>
+            </div>
+            <div class="race-card-body">
+              <h3 class="race-name-ml">കൈനകരി</h3>
+              <p class="race-name-en">Kainakary Jalolsavam</p>
+            </div>
+            <div class="race-card-footer">
+              <div class="race-result-tag tag-silver">
+                <span>🥈 രണ്ടാം സ്ഥാനം • Runner-Up</span>
+              </div>
+              <button type="button" class="row-here-btn" aria-label="Row snake boat to കൈനകരി">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>Row Here</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Click to See More: Previous Years' Achievements (Archive) -->
+        <div class="previous-years-wrapper anim" style="--d: 0.35s">
+          <button type="button" class="see-more-achievements-btn" id="see-more-achievements-btn" aria-expanded="false" aria-controls="previous-years-drawer">
+            <span class="btn-left">
+              <i class="fa-solid fa-trophy"></i>
+              <span class="btn-text">Click to See More &bull; Previous Years' Achievements (മുൻകാല നേട്ടങ്ങൾ)</span>
+            </span>
+            <span class="btn-toggle-badge">
+              <span class="toggle-label" id="see-more-label">View Archive</span>
+              <i class="fa-solid fa-chevron-down toggle-icon" id="see-more-chevron"></i>
+            </span>
+          </button>
+
+          <div class="previous-years-drawer" id="previous-years-drawer" style="display: none;">
+            <div class="previous-years-panel">
+              <div class="archive-banner">
+                <div class="archive-icon-col">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div class="archive-text-col">
+                  <h4 class="archive-title">Previous Years' Racing Archive &bull; മുൻകാല വിജയ ചരിത്രം</h4>
+                  <p class="archive-desc">
+                    കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബിന്റെ മുൻകാല വള്ളംകളി വിജയങ്ങളും കപ്പ് നേട്ടങ്ങളും ഇവിടെ ചേർക്കാം.
+                    (Established 2024 &bull; Nadubhagom / Champakulam, Alappuzha)
+                  </p>
+                </div>
+              </div>
+
+              <!-- Previous Years Grid Slots -->
+              <div class="archive-seasons-grid">
+                <!-- 2025 Season Card -->
+                <div class="archive-season-card">
+                  <div class="season-card-top">
+                    <span class="season-year-tag">2025 Season</span>
+                    <span class="season-status-pill"><i class="fa-solid fa-hourglass-half"></i> Archive Ready</span>
+                  </div>
+                  <h5 class="season-heading">2025 വള്ളംകളി സീസൺ നേട്ടങ്ങൾ</h5>
+                  <p class="season-body">
+                    ചാമ്പ്യൻസ് ബോട്ട് ലീഗ് (CBL), കന്നേറ്റി, കരുമാടി, നെഹ്റു ട്രോഫി ഉൾപ്പെടെയുള്ള 2025 സീസണിലെ മത്സര ഫലങ്ങൾ ഉടൻ ചേർക്കാം.
+                  </p>
+                  <div class="season-action-hint">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span>Ready to add 2025 races & trophies</span>
+                  </div>
+                </div>
+
+                <!-- 2024 Inaugural Season Card -->
+                <div class="archive-season-card">
+                  <div class="season-card-top">
+                    <span class="season-year-tag">2024 Season</span>
+                    <span class="season-status-pill inaugural"><i class="fa-solid fa-star"></i> Foundation Year</span>
+                  </div>
+                  <h5 class="season-heading">2024 സ്ഥാപക വർഷ നേട്ടങ്ങൾ</h5>
+                  <p class="season-body">
+                    2024-ൽ കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബിന്റെ തുടക്കവും കന്നി മത്സരങ്ങളിലെ ശ്രദ്ധേയമായ പ്രകടനങ്ങളും ചരിത്ര നേട്ടങ്ങളും.
+                  </p>
+                  <div class="season-action-hint">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span>Ready to add 2024 inaugural records</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: TEAM & COMMITTEE -->
+    <section class="section" id="team-section" data-index="3">
+      <div class="section-content team-content">
+        
+        <div class="section-header">
+          <h2 class="section-title">Team & Committee</h2>
+          <p class="section-subtitle">കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബ്, നടുഭാഗം &bull; Kondackal Boat Club, Nadubhagom</p>
+        </div>
+
+        <!-- Committee & Team Bento Container -->
+        <div class="committee-container anim" style="--d: 0.1s">
+          <!-- Left: Official Committee Photo Card (Clickable to open in Lightbox Modal) -->
+          <div class="committee-photo-card" id="open-committee-photo" title="Click to view full photo" role="button" tabindex="0" aria-label="View official committee photo">
+            <div class="photo-thumb-wrap">
+              <img src="assets/committee.jpg" alt="Kondackal Boat Club Official Committee, Nadubhagom" class="photo-thumb">
+              <div class="photo-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View Full Photo</span>
+              </div>
+            </div>
+            <div class="photo-card-footer">
+              <span class="photo-badge"><i class="fa-solid fa-shield-halved"></i> Official Committee</span>
+              <span class="photo-sub">2024 &ndash; 2026</span>
+            </div>
+          </div>
+
+          <!-- Right: Leadership & Committee Roster -->
+          <div class="committee-roster">
+            <!-- Key Office Bearers -->
+            <div class="roster-group">
+              <h3 class="roster-group-title"><i class="fa-solid fa-crown"></i> Executive Leadership</h3>
+              <div class="leaders-grid">
+                <div class="leader-chip primary">
+                  <span class="role-badge">President</span>
+                  <span class="leader-name">Renjumon Vargheese</span>
+                </div>
+                <div class="leader-chip primary">
+                  <span class="role-badge">Secretary</span>
+                  <span class="leader-name">Sujomon T.S.</span>
+                </div>
+                <div class="leader-chip primary">
+                  <span class="role-badge">Treasurer</span>
+                  <span class="leader-name">Aneesh Aryankara</span>
+                </div>
+                <div class="leader-chip">
+                  <span class="role-badge">Vice President</span>
+                  <span class="leader-name">Jerome Bency</span>
+                </div>
+                <div class="leader-chip">
+                  <span class="role-badge">Joint Secretary</span>
+                  <span class="leader-name">Johnson Joseph</span>
+                </div>
+                <div class="leader-chip">
+                  <span class="role-badge">Executive Member</span>
+                  <span class="leader-name">Jithin K. Jose</span>
+                </div>
+                <div class="leader-chip">
+                  <span class="role-badge">Executive Member</span>
+                  <span class="leader-name">Roy Antony</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Committee Members & Media Team Subgroups -->
+            <div class="roster-subgroups">
+              <div class="subgroup-card">
+                <h4 class="subgroup-title"><i class="fa-solid fa-users"></i> Committee Members</h4>
+                <div class="names-tags">
+                  <span class="name-tag">Alan Sibichan</span>
+                  <span class="name-tag">Akshay K.</span>
+                  <span class="name-tag">Jestin Mathew</span>
+                  <span class="name-tag">Jithu Baby</span>
+                  <span class="name-tag">Alen Jacob</span>
+                </div>
+              </div>
+
+              <div class="subgroup-card">
+                <h4 class="subgroup-title"><i class="fa-solid fa-camera"></i> Media Team</h4>
+                <div class="names-tags">
+                  <span class="name-tag">Jerin Joy</span>
+                  <span class="name-tag">Jibin Sigy</span>
+                  <span class="name-tag">Nikhil Mathew</span>
+                  <span class="name-tag">Leo Vargheese</span>
+                  <span class="name-tag">Jofin Jomon</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Crew Strength Summary Bar -->
+            <div class="crew-summary-bar">
+              <div class="crew-stat"><i class="fa-solid fa-people-group"></i> <strong>40+</strong> Rowers Crew</div>
+              <div class="crew-stat"><i class="fa-solid fa-water"></i> <strong>Champakulam</strong> Home Water</div>
+              <div class="crew-stat"><i class="fa-solid fa-location-dot"></i> <strong>Nadubhagom</strong> Base</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+            <!-- SECTION 5: GALLERY SHOWCASE (12 AUTHENTIC PHOTOS • OPEN GRID) -->
+    <section class="section" id="gallery-section" data-index="4">
+      <div class="section-content gallery-content">
+        
+        <div class="section-header">
+          <div class="gallery-badge anim" style="--d: 0.05s">
+            <i class="fa-solid fa-camera"></i>
+            <span>Action Shots &bull; Click any photo for Fullscreen Viewer</span>
+          </div>
+          <h2 class="section-title anim" style="--d: 0.1s">Gallery</h2>
+          <p class="section-subtitle anim" style="--d: 0.15s">Moments of speed, teamwork, and championship glory &bull; Use &lt; &gt; arrows to browse</p>
+        </div>
+
+        <!-- Open Photo Grid (Pure Images • No Clunky Boxes • Next/Prev Lightbox) -->
+        <div class="gallery-grid anim" style="--d: 0.2s">
+          <!-- Photo 1: Oars Lineup -->
+          <div class="gallery-item" data-index="0" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-oars-lineup.jpg" alt="KBC Rowers with Traditional Oars" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 2: Race Crew Action -->
+          <div class="gallery-item" data-index="1" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-race-crew.jpg" alt="KBC Crew Rowing in Race" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 3: Leader Cheer -->
+          <div class="gallery-item" data-index="2" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-cheer.jpg" alt="KBC Leader Cheering with Horns" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 4: Oar 37 -->
+          <div class="gallery-item" data-index="3" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-oar-37.jpg" alt="Kondackal Boat Club Oar 37" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 5: Crew Smile -->
+          <div class="gallery-item" data-index="4" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-crew-smile.jpg" alt="KBC Crew with White Headbands" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 6: Trio Standing on Stern -->
+          <div class="gallery-item" data-index="5" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-trio-standing.jpg" alt="Three Oarsmen Standing on Boat Stern" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 7: Rower Focus -->
+          <div class="gallery-item" data-index="6" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-rower-focus.jpg" alt="Rower Intense Focus on Water" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 8: Stern Leaders -->
+          <div class="gallery-item" data-index="7" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery-stern-leaders.jpg" alt="Rowers with Horns at Boat Stern" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 9: Backwater Racing -->
+          <div class="gallery-item" data-index="8" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery1.jpg" alt="Kondackal Boat Club racing on the backwaters" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 10: Sprint on Water -->
+          <div class="gallery-item" data-index="9" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery3.jpg" alt="KBC snake boat sprinting with explosive speed" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 11: Decorated Golden Stern -->
+          <div class="gallery-item" data-index="10" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery4.jpg" alt="KBC crew standing proudly on golden stern" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 12: Trophy Celebration -->
+          <div class="gallery-item" data-index="11" role="button" tabindex="0" title="Click to view full photo">
+            <div class="gallery-img-container">
+              <img src="assets/gallery2.jpg" alt="KBC team celebrating championship victory" class="gallery-img" loading="lazy">
+              <div class="gallery-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+        <!-- SECTION 6: CLUB STORE (5 AUTHENTIC OFFICIAL EDITIONS) -->
+    <section class="section" id="store-section" data-index="5">
+      <div class="section-content store-content">
+        
+        <div class="section-header">
+          <h2 class="section-title">Club Store</h2>
+          <p class="section-subtitle">Official Kits & Merch &bull; All 5 Editions &bull; Adult & Custom Kid Sizes &bull; WhatsApp: +91 97469 52684</p>
+        </div>
+
+        <!-- Store Products Grid (5 Authentic Official Kits) -->
+        <div class="store-grid anim" style="--d: 0.1s">
+          
+          <!-- Product Card 1: KBC Fire Red Edition Jersey -->
+          <div class="store-card" data-product="KBC Fire Red Edition Jersey" data-price="360" data-tagline="Wear The Pride. Row As One.">
+            <div class="store-badge red-badge">Race Edition &bull; Red Pride</div>
+            <div class="store-img-wrap" title="Click to view full poster" role="button" tabindex="0">
+              <img src="assets/kit-red-poster.jpg" alt="KBC Fire Red Official Jersey" class="store-img">
+              <div class="store-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View Poster</span>
+              </div>
+            </div>
+            <div class="store-info">
+              <div class="store-title-row">
+                <h3 class="store-title">KBC Fire Red Kit</h3>
+                <span class="store-price">&#8377;360</span>
+              </div>
+              <p class="store-desc">Wear The Pride. Row As One &bull; Sublimated race edition.</p>
+              
+              <!-- Size Selector (Includes Custom Kid Sizes) -->
+              <div class="store-size-row">
+                <span class="size-label">Size:</span>
+                <div class="size-chips">
+                  <button type="button" class="size-chip" data-size="Kids" title="Custom Kid Size">Kids</button>
+                  <button type="button" class="size-chip" data-size="S">S</button>
+                  <button type="button" class="size-chip active" data-size="M">M</button>
+                  <button type="button" class="size-chip" data-size="L">L</button>
+                  <button type="button" class="size-chip" data-size="XL">XL</button>
+                  <button type="button" class="size-chip" data-size="XXL">XXL</button>
+                </div>
+              </div>
+
+              <!-- Order Button -->
+              <a href="https://wa.me/919746952684?text=Hi%20Kondackal%20Boat%20Club!%20%F0%9F%9B%B6%0AI%20would%20like%20to%20order%20the%20KBC%20Fire%20Red%20Edition%20Jersey%20(Rs.%20360)%20in%20Size%3A%20M.%20Please%20share%20payment%20and%20order%20details." target="_blank" class="store-order-btn" aria-label="Order on WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Order on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Product Card 2: KBC Neon Green Edition Jersey -->
+          <div class="store-card" data-product="KBC Neon Green Edition Jersey" data-price="360" data-tagline="Wear The Pride. Row As One.">
+            <div class="store-badge green-badge">New Release &bull; Green Camo</div>
+            <div class="store-img-wrap" title="Click to view full poster" role="button" tabindex="0">
+              <img src="assets/kit-green-poster.jpg" alt="KBC Neon Green Official Jersey" class="store-img">
+              <div class="store-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View Poster</span>
+              </div>
+            </div>
+            <div class="store-info">
+              <div class="store-title-row">
+                <h3 class="store-title">KBC Neon Green Kit</h3>
+                <span class="store-price">&#8377;360</span>
+              </div>
+              <p class="store-desc">Wear The Pride. Row As One &bull; Breathable sweat-absorbent fabric.</p>
+              
+              <!-- Size Selector (Includes Custom Kid Sizes) -->
+              <div class="store-size-row">
+                <span class="size-label">Size:</span>
+                <div class="size-chips">
+                  <button type="button" class="size-chip" data-size="Kids" title="Custom Kid Size">Kids</button>
+                  <button type="button" class="size-chip" data-size="S">S</button>
+                  <button type="button" class="size-chip active" data-size="M">M</button>
+                  <button type="button" class="size-chip" data-size="L">L</button>
+                  <button type="button" class="size-chip" data-size="XL">XL</button>
+                  <button type="button" class="size-chip" data-size="XXL">XXL</button>
+                </div>
+              </div>
+
+              <!-- Order Button -->
+              <a href="https://wa.me/919746952684?text=Hi%20Kondackal%20Boat%20Club!%20%F0%9F%9B%B6%0AI%20would%20like%20to%20order%20the%20KBC%20Neon%20Green%20Edition%20Jersey%20(Rs.%20360)%20in%20Size%3A%20M.%20Please%20share%20payment%20and%20order%20details." target="_blank" class="store-order-btn" aria-label="Order on WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Order on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Product Card 3: Official White Polo Kit -->
+          <div class="store-card" data-product="Official White Polo Kit" data-price="360" data-tagline="Together We Row, Together We Win.">
+            <div class="store-badge">Official Match Kit</div>
+            <div class="store-img-wrap" title="Click to view full kit photo" role="button" tabindex="0">
+              <img src="assets/kit-white-poster.jpg" alt="KBC Official Kit White Polo Jersey" class="store-img">
+              <div class="store-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View Full Photo</span>
+              </div>
+            </div>
+            <div class="store-info">
+              <div class="store-title-row">
+                <h3 class="store-title">KBC Official Kit</h3>
+                <span class="store-price">&#8377;360</span>
+              </div>
+              <p class="store-desc">White polo collar edition with custom KBC crest & back sponsor print.</p>
+              
+              <!-- Size Selector (Includes Custom Kid Sizes) -->
+              <div class="store-size-row">
+                <span class="size-label">Size:</span>
+                <div class="size-chips">
+                  <button type="button" class="size-chip" data-size="Kids" title="Custom Kid Size">Kids</button>
+                  <button type="button" class="size-chip" data-size="S">S</button>
+                  <button type="button" class="size-chip active" data-size="M">M</button>
+                  <button type="button" class="size-chip" data-size="L">L</button>
+                  <button type="button" class="size-chip" data-size="XL">XL</button>
+                  <button type="button" class="size-chip" data-size="XXL">XXL</button>
+                </div>
+              </div>
+
+              <!-- Order Button -->
+              <a href="https://wa.me/919746952684?text=Hi%20Kondackal%20Boat%20Club!%20%F0%9F%9B%B6%0AI%20would%20like%20to%20order%20the%20Official%20White%20Polo%20Kit%20(Rs.%20360)%20in%20Size%3A%20M.%20Please%20share%20payment%20and%20order%20details." target="_blank" class="store-order-btn" aria-label="Order on WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Order on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Product Card 4: Yellow & Red Racing Kit -->
+          <div class="store-card" data-product="Flame Edition Yellow Jersey" data-price="360" data-tagline="Speed, Heat and Power.">
+            <div class="store-badge race-badge">Race Edition</div>
+            <div class="store-img-wrap" title="Click to view full kit photo" role="button" tabindex="0">
+              <img src="assets/kit-yellow.jpg" alt="KBC Flame Yellow & Red Racing Jersey" class="store-img">
+              <div class="store-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View Full Photo</span>
+              </div>
+            </div>
+            <div class="store-info">
+              <div class="store-title-row">
+                <h3 class="store-title">Flame Edition Kit</h3>
+                <span class="store-price">&#8377;360</span>
+              </div>
+              <p class="store-desc">Dynamic speed-stripe racing jersey worn during training & champion heats.</p>
+              
+              <!-- Size Selector (Includes Custom Kid Sizes) -->
+              <div class="store-size-row">
+                <span class="size-label">Size:</span>
+                <div class="size-chips">
+                  <button type="button" class="size-chip" data-size="Kids" title="Custom Kid Size">Kids</button>
+                  <button type="button" class="size-chip" data-size="S">S</button>
+                  <button type="button" class="size-chip active" data-size="M">M</button>
+                  <button type="button" class="size-chip" data-size="L">L</button>
+                  <button type="button" class="size-chip" data-size="XL">XL</button>
+                  <button type="button" class="size-chip" data-size="XXL">XXL</button>
+                </div>
+              </div>
+
+              <!-- Order Button -->
+              <a href="https://wa.me/919746952684?text=Hi%20Kondackal%20Boat%20Club!%20%F0%9F%9B%B6%0AI%20would%20like%20to%20order%20the%20Flame%20Edition%20Yellow%20Jersey%20(Rs.%20360)%20in%20Size%3A%20M.%20Please%20share%20payment%20and%20order%20details." target="_blank" class="store-order-btn" aria-label="Order on WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Order on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Product Card 5: Blue & White Supporters Kit -->
+          <div class="store-card" data-product="Waves Edition Blue Jersey" data-price="360" data-tagline="Backwater Spirit & Devoted Pride.">
+            <div class="store-badge supporters-badge">Supporters Edition</div>
+            <div class="store-img-wrap" title="Click to view full kit photo" role="button" tabindex="0">
+              <img src="assets/kit-blue.jpg" alt="KBC Waves Blue & White Supporters Jersey" class="store-img">
+              <div class="store-zoom-overlay">
+                <i class="fa-solid fa-expand"></i>
+                <span>View Full Photo</span>
+              </div>
+            </div>
+            <div class="store-info">
+              <div class="store-title-row">
+                <h3 class="store-title">Waves Edition Kit</h3>
+                <span class="store-price">&#8377;360</span>
+              </div>
+              <p class="store-desc">Backwater-inspired wave gradient jersey for devoted fans & supporters.</p>
+              
+              <!-- Size Selector (Includes Custom Kid Sizes) -->
+              <div class="store-size-row">
+                <span class="size-label">Size:</span>
+                <div class="size-chips">
+                  <button type="button" class="size-chip" data-size="Kids" title="Custom Kid Size">Kids</button>
+                  <button type="button" class="size-chip" data-size="S">S</button>
+                  <button type="button" class="size-chip active" data-size="M">M</button>
+                  <button type="button" class="size-chip" data-size="L">L</button>
+                  <button type="button" class="size-chip" data-size="XL">XL</button>
+                  <button type="button" class="size-chip" data-size="XXL">XXL</button>
+                </div>
+              </div>
+
+              <!-- Order Button -->
+              <a href="https://wa.me/919746952684?text=Hi%20Kondackal%20Boat%20Club!%20%F0%9F%9B%B6%0AI%20would%20like%20to%20order%20the%20Waves%20Edition%20Blue%20Jersey%20(Rs.%20360)%20in%20Size%3A%20M.%20Please%20share%20payment%20and%20order%20details." target="_blank" class="store-order-btn" aria-label="Order on WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Order on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Store Hotline Quick Bar -->
+        <div class="store-hotline-bar anim" style="--d: 0.25s">
+          <div class="hotline-info">
+            <i class="fa-brands fa-whatsapp hotline-icon"></i>
+            <div>
+              <strong>Purchasing Hotline: +91 97469 52684</strong>
+              <span>All 5 Official Editions &bull; All Adult Sizes & Custom Kid Sizes Available</span>
+            </div>
+          </div>
+          <a href="https://wa.me/919746952684?text=Hi%20Kondackal%20Boat%20Club%2C%20I%20have%20an%20inquiry%20about%20the%20club%20merchandise%20and%20kits." target="_blank" class="hotline-btn">
+            Chat on WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT & FOOTER (CLICKABLE 6-COLUMN CARDS WITH BRAND COLORS) -->
+    <section class="section" id="contact-section" data-index="6">
+      <div class="section-content contact-content">
+        
+        <div class="section-header">
+          <h2 class="section-title">Join the Legacy</h2>
+          <p class="section-subtitle">Get in touch to support or join the club</p>
+        </div>
+
+        <!-- Contact Box / Bento Card -->
+        <div class="contact-box anim" style="--d: 0.1s">
+          <div class="contact-info-grid">
+            
+            <!-- Headquarters Link (Location icon) -->
+            <a href="https://maps.google.com/?q=Nadubhagom,+Champakulam,+Alappuzha,+Kerala,+India" target="_blank" class="contact-info-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <h4>Headquarters</h4>
+              <p>Nadubhagom, Champakulam</p>
+            </a>
+            
+            <!-- Email Link (Mail envelope icon) -->
+            <a href="mailto:info@kondackalboatclub.com" class="contact-info-item">
+              <i class="fa-solid fa-envelope"></i>
+              <h4>Email us</h4>
+              <p>info@kondackalboatclub.com</p>
+            </a>
+            
+            <!-- WhatsApp Hotline Link (WhatsApp Brand Green icon) -->
+            <a href="https://wa.me/919746952684?text=Hi%20Kondackal%20Boat%20Club%2C%20I%20would%20like%20to%20get%20in%20touch." target="_blank" class="contact-info-item">
+              <i class="fa-brands fa-whatsapp"></i>
+              <h4>WhatsApp</h4>
+              <p>+91 97469 52684</p>
+            </a>
+
+            <!-- Instagram Link (OG Instagram brand icon) -->
+            <a href="https://www.instagram.com/kbc_nadubhagom?igsi=MXFkOTZqaGV2dnhlaQ==" target="_blank" class="contact-info-item">
+              <i class="fa-brands fa-instagram"></i>
+              <h4>Instagram</h4>
+              <p>@kbc_nadubhagom</p>
+            </a>
+
+            <!-- Facebook Link (OG Facebook brand icon) -->
+            <a href="https://www.facebook.com/share/1EneDG3BEc/" target="_blank" class="contact-info-item">
+              <i class="fa-brands fa-facebook-f"></i>
+              <h4>Facebook</h4>
+              <p>Kondackal Boat Club</p>
+            </a>
+
+            <!-- YouTube Link (OG YouTube brand icon) -->
+            <a href="https://youtube.com/@kbckondackal?si=2U1RKUWqUqLGcOPI" target="_blank" class="contact-info-item">
+              <i class="fa-brands fa-youtube"></i>
+              <h4>YouTube</h4>
+              <p>@kbckondackal</p>
+            </a>
+            
+          </div>
+          
+          <div class="footer-bottom-text">
+            <p>&copy; 2026 Kondackal Boat Club, Nadubhagom. All rights reserved. Designed to Evolve.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+      <!-- Fullscreen Immersive Lightbox Modal (No Captions • Full Viewport Photo) -->
+  <div class="gallery-modal hidden" id="gallery-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="gallery-modal-backdrop" id="modal-backdrop"></div>
+    
+    <!-- Top Floating Controls -->
+    <div class="modal-top-bar">
+      <!-- Live Counter Badge -->
+      <div class="modal-counter-badge" id="modal-counter">1 / 12</div>
+
+      <!-- Right Action Buttons -->
+      <div class="modal-top-actions">
+        <button class="modal-fullscreen-btn" id="modal-fs-btn" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+        <button class="gallery-modal-close" id="modal-close-btn" aria-label="Close preview" title="Close (Escape)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Previous Button -->
+    <button class="modal-nav-btn prev-btn" id="modal-prev-btn" aria-label="Previous image" title="Previous photo (Left Arrow)">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    
+    <!-- Next Button -->
+    <button class="modal-nav-btn next-btn" id="modal-next-btn" aria-label="Next image" title="Next photo (Right Arrow)">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Main Fullscreen Image Area (Pure Photo • Zero Description Clutter) -->
+    <div class="gallery-modal-img-wrap" id="modal-img-wrap">
+      <img src="" alt="" class="gallery-modal-img" id="modal-img">
+    </div>
+
+    <!-- Order Button (Only for Store Kits, Hidden for Photos) -->
+    <a href="#" target="_blank" class="modal-order-btn hidden" id="modal-order-btn" aria-label="Order on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>Order on WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="main.js?v=4.6"></script>
+  <script src="ui.js?v=4.6"></script>
+  <script src="snow.js?v=6.0"></script>
+</body>
+</html>

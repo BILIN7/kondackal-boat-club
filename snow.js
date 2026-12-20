@@ -10,7 +10,7 @@
 
   const css = el("link");
   css.rel = "stylesheet";
-  css.href = "christmas.css?v=10";
+  css.href = "christmas.css?v=11";
   document.head.appendChild(css);
 
   /* ---------- Navbar fairy lights (lightweight count on phones) ---------- */

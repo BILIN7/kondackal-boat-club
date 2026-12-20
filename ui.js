@@ -1,15 +1,17 @@
 // Extra UI effects. Load after main.js.
 document.addEventListener("DOMContentLoaded", () => {
-  // Club crest: header, hero and browser tab
-  const crest = "assets/kbc-logo.png";
+  // Club crest: crisp dedicated nav logo, full-res hero crest & browser tab
+  const crest = "assets/kbc-logo.png?v=2";
+  const navCrest = "assets/kbc-logo-nav.png?v=1";
   const logo = document.querySelector(".logo-img");
-  if (logo) logo.src = crest;
+  if (logo && !logo.getAttribute("src")?.includes("kbc-logo-nav.png")) {
+    logo.src = navCrest;
+  }
   const headline = document.querySelector(".headline");
   if (headline && !document.querySelector(".hero-crest-wrapper")) {
     headline.insertAdjacentHTML(
       "beforebegin",
       `<div class="hero-crest-wrapper anim">
-        <span class="santa-hat-badge" title="Merry Christmas & Happy New Year!">🎅</span>
         <img class="hero-badge" src="${crest}" alt="Kondackal Boat Club crest, established 2024">
       </div>`
     );
@@ -17,18 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const icon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(document.createElement("link"));
   icon.rel = "icon";
   icon.href = crest;
-
-  // Season stats under the hero buttons
-  const cta = document.querySelector(".cta-group");
-  if (cta) {
-    const stats = [["18", "2026 Races"], ["7", "Wins"], ["7", "Runner-up"], ["40+", "Rowers"]];
-    cta.insertAdjacentHTML(
-      "afterend",
-      `<div class="hero-stats anim" style="--d:.5s">${stats
-        .map(([n, label]) => `<div><strong>${n}</strong><span>${label}</span></div>`)
-        .join("")}</div>`
-    );
-  }
 
   // styles.css pins the boat to the middle on phones; keep it following the race
   const boat = document.getElementById("snake-boat");

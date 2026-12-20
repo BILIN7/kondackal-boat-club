@@ -1,0 +1,33 @@
+name: KBC Site Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check JavaScript syntax
+        run: |
+          node --check squad-data.js
+          node --check main.js
+          node --check ui.js
+      - name: Verify referenced fonts and squad assets exist
+        run: |
+          python3 - <<'EOF'
+          import os, re, json
+          css = open("site-fixes.css", encoding="utf-8").read()
+          for u in re.findall(r'url\("([^"]+)"\)', css):
+              assert os.path.exists(u), f"Missing font: {u}"
+          assert os.path.exists("assets/squad/cover.webp"), "Missing cover.webp"
+          for item in json.load(open("assets/squad/manifest.json", encoding="utf-8")):
+              assert os.path.exists(item["src"]), f"Missing squad card: {item['src']}"
+          print("All checks passed.")
+          EOF

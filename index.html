@@ -5,20 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kondackal Boat Club</title>
   
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  
-  <!-- Google Fonts: Oswald (Bold Display), Barlow (Clean UI), Anek Malayalam, Syne, Outfit, Cinzel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#030816">
+  <link rel="preload" as="image" href="assets/kbc-logo.png?v=2">
   
   <!-- Font Awesome 6.5.2 (Enterprise Brand Icons) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=4.6">
+  <link rel="stylesheet" href="styles.css?v=5.8">
+  <link rel="stylesheet" href="site-fixes.css?v=2">
 </head>
 <body>
 
@@ -36,25 +31,21 @@
     <!-- HEADER (Sticky/Fixed outside scroll container so it stays across viewports) -->
     <header class="header anim-slide-down">
       <div class="header-container">
-        <!-- Festive Snow Cap & Snowflakes on Navbar -->
-        <div class="nav-snow-cap" aria-hidden="true"></div>
-        <span class="nav-snow-flake flake-left" aria-hidden="true">❄</span>
-        <span class="nav-snow-flake flake-mid" aria-hidden="true">❄</span>
-        <span class="nav-snow-flake flake-right" aria-hidden="true">❄</span>
 
         <!-- Logo -->
         <a href="#hero-section" class="logo-btn" aria-label="KBC Logo">
-          <img src="assets/kbc-logo.png" alt="Kondackal Boat Club Logo" class="logo-img" width="52" height="52">
+          <img src="assets/kbc-logo-nav.png?v=1" alt="Kondackal Boat Club Logo" class="logo-img" width="56" height="56" decoding="sync" fetchpriority="high">
         </a>
 
-        <!-- Nav Pill (Desktop - 7 items) -->
+        <!-- Nav Pill (Desktop - 8 items) -->
         <nav class="nav-pill-wrapper">
           <ul class="nav-links">
             <li><a href="#hero-section" class="nav-link active" data-target="hero-section">Home</a></li>
             <li><a href="#about-section" class="nav-link" data-target="about-section">About</a></li>
             <li><a href="#achievements-section" class="nav-link" data-target="achievements-section">Achievements</a></li>
+            <li><a href="#committee-section" class="nav-link" data-target="committee-section">Committee</a></li>
             <li><a href="#team-section" class="nav-link" data-target="team-section">Team</a></li>
-            <li><a href="#gallery-section" class="nav-link" data-target="gallery-section">Gallery</a></li>
+            <li><a href="#media-section" class="nav-link" data-target="media-section">Media</a></li>
             <li><a href="#store-section" class="nav-link" data-target="store-section">Store</a></li>
             <li><a href="#contact-section" class="nav-link" data-target="contact-section">Contact</a></li>
           </ul>
@@ -83,8 +74,9 @@
           <li><a href="#hero-section" class="mobile-link active" data-target="hero-section">Home</a></li>
           <li><a href="#about-section" class="mobile-link" data-target="about-section">About</a></li>
           <li><a href="#achievements-section" class="mobile-link" data-target="achievements-section">Achievements</a></li>
+          <li><a href="#committee-section" class="mobile-link" data-target="committee-section">Committee</a></li>
           <li><a href="#team-section" class="mobile-link" data-target="team-section">Team</a></li>
-          <li><a href="#gallery-section" class="mobile-link" data-target="gallery-section">Gallery</a></li>
+          <li><a href="#media-section" class="mobile-link" data-target="media-section">Media</a></li>
           <li><a href="#store-section" class="mobile-link" data-target="store-section">Store</a></li>
           <li><a href="#contact-section" class="mobile-link" data-target="contact-section">Contact</a></li>
         </ul>
@@ -129,23 +121,6 @@
           <span class="line-2">Boat Club</span>
         </h1>
 
-        <!-- Festive Advance Christmas & New Year Greetings Banner -->
-        <div class="festive-wish-banner anim" style="--d: 0.22s">
-          <div class="festive-badge-glow">
-            <span class="festive-emoji">🎄</span>
-            <span class="festive-sparkle-star">✨</span>
-          </div>
-          <div class="festive-wish-content">
-            <div class="festive-wish-title">Advance Merry Christmas & Happy New Year 2027!</div>
-            <div class="festive-wish-ml">ഏവർക്കും ഹൃദയം നിറഞ്ഞ ക്രിസ്മസ് - പുതുവത്സരാശംസകൾ</div>
-            <div class="festive-wish-tag">Season of Joy, Peace & Championship Victories &bull; Kondackal Boat Club</div>
-          </div>
-          <div class="festive-badge-glow">
-            <span class="festive-sparkle-star">⭐</span>
-            <span class="festive-emoji">🎅</span>
-          </div>
-        </div>
-
         <!-- Subheadline -->
         <p class="subhead anim" style="--d: 0.28s">
           Official racing team of Kondackal Boat Club, Nadubhagom. Carrying forward Kerala's proud Vallam Kali tradition with passion, teamwork, and discipline.
@@ -156,7 +131,7 @@
           <a href="#about-section" class="cta-btn primary-btn">
             About Us
           </a>
-          <a href="#gallery-section" class="cta-btn secondary-btn">
+          <a href="#media-highlights" class="cta-btn secondary-btn">
             Watch Highlights
           </a>
         </div>
@@ -872,13 +847,13 @@
       </div>
     </section>
 
-    <!-- SECTION 4: TEAM & COMMITTEE -->
-    <section class="section" id="team-section" data-index="3">
+    <!-- SECTION 4: COMMITTEE -->
+    <section class="section" id="committee-section" data-index="3">
       <div class="section-content team-content">
         
         <div class="section-header">
-          <h2 class="section-title">Team & Committee</h2>
-          <p class="section-subtitle">കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബ്, നടുഭാഗം &bull; Kondackal Boat Club, Nadubhagom</p>
+          <h2 class="section-title">Committee</h2>
+          <p class="section-subtitle">കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബ്, നടുഭാഗം &bull; Official Committee &amp; Leadership</p>
         </div>
 
         <!-- Committee & Team Bento Container -->
@@ -886,7 +861,7 @@
           <!-- Left: Official Committee Photo Card (Clickable to open in Lightbox Modal) -->
           <div class="committee-photo-card" id="open-committee-photo" title="Click to view full photo" role="button" tabindex="0" aria-label="View official committee photo">
             <div class="photo-thumb-wrap">
-              <img src="assets/committee.jpg" alt="Kondackal Boat Club Official Committee, Nadubhagom" class="photo-thumb">
+              <img src="assets/committee.jpg" alt="Kondackal Boat Club Official Committee, Nadubhagom" class="photo-thumb" loading="lazy" decoding="async">
               <div class="photo-zoom-overlay">
                 <i class="fa-solid fa-expand"></i>
                 <span>View Full Photo</span>
@@ -972,159 +947,273 @@
       </div>
     </section>
 
-            <!-- SECTION 5: GALLERY SHOWCASE (12 AUTHENTIC PHOTOS • OPEN GRID) -->
-    <section class="section" id="gallery-section" data-index="4">
+    <!-- SECTION 5: TEAM (OUR TRUSTED SQUAD 2026-27) -->
+    <section class="section squad-section" id="team-section" data-index="4">
+      <div class="section-content squad-content">
+
+        <div class="section-header">
+          <div class="squad-lead-badge anim" style="--d: 0.05s">
+            <i class="fa-solid fa-star"></i>
+            <span>2026&ndash;27 Official Squad &bull; കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബ്</span>
+          </div>
+          <h2 class="section-title anim" style="--d: 0.1s">Our Team</h2>
+          <p class="section-subtitle anim" style="--d: 0.15s">Our Trusted Squad 2026&ndash;27 &bull; ഒരേ മനസ്സോടെ, ഒരേ താളത്തിൽ</p>
+        </div>
+
+        <!-- Cover Hero Showcase (uses cover page.png) -->
+        <div class="squad-cover-showcase anim" style="--d: 0.2s">
+          <div class="squad-cover-card">
+            <div class="squad-cover-img-wrap">
+              <img src="assets/squad/cover.webp" alt="Kondackal Boat Club 2026-27 Our Trusted Squad" class="squad-cover-img" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <div class="squad-spotlight">
+            <div class="squad-eyebrow">
+              <span class="squad-eyebrow-dot"></span>
+              <span>Kondackal Boat Club &bull; Nadubhagom</span>
+            </div>
+            <h3 class="squad-headline">Our Trusted Squad</h3>
+            <p class="squad-tagline">
+              Meet the rowers, stern masters, and warriors carrying Kondackal Boat Club&rsquo;s pride across Kerala&rsquo;s backwaters for the 2026&ndash;27 racing season. Click any player to view full-screen and swipe through the squad.
+            </p>
+
+            <div class="squad-stats-strip">
+              <div class="squad-stat-box">
+                <strong id="squad-total-count">70</strong>
+                <span>Players</span>
+              </div>
+              <div class="squad-stat-box">
+                <strong>2026&ndash;27</strong>
+                <span>Season</span>
+              </div>
+              <div class="squad-stat-box">
+                <strong>KBC</strong>
+                <span>Nadubhagom</span>
+              </div>
+            </div>
+
+            <div class="squad-cover-actions">
+              <button type="button" class="cta-btn primary-btn squad-action-btn" id="open-squad-deck-btn">
+                <i class="fa-solid fa-images"></i>
+                <span>Browse Full Squad</span>
+              </button>
+              <a href="#squad-cards-grid" class="cta-btn secondary-btn squad-action-btn" id="jump-to-cards-btn">
+                <i class="fa-solid fa-users"></i>
+                <span>View Players</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Players Header Strip -->
+        <div class="squad-toolbar anim" style="--d: 0.25s">
+          <div class="squad-toolbar-title">
+            <i class="fa-solid fa-users"></i>
+            <span>Our Players (A&ndash;Z)</span>
+            <span class="squad-showing-pill" id="squad-showing-pill">Showing 12 of 70</span>
+          </div>
+          <div class="squad-filter-group" role="tablist" aria-label="Filter players by role">
+            <button type="button" class="squad-filter-btn active" data-squad-filter="all">All Players</button>
+            <button type="button" class="squad-filter-btn" data-squad-filter="back-engine">Back Engine</button>
+            <button type="button" class="squad-filter-btn" data-squad-filter="forward">Forward</button>
+            <button type="button" class="squad-filter-btn" data-squad-filter="thaanathattu">Thaanathattu</button>
+            <button type="button" class="squad-filter-btn" data-squad-filter="leaders">Crew Leaders</button>
+          </div>
+        </div>
+
+        <!-- Players Grid (Hydrated alphabetically A-Z from squad-data.js) -->
+        <div class="squad-grid anim" id="squad-cards-grid" style="--d: 0.3s"></div>
+
+        <!-- Expand / Collapse Controls -->
+        <div class="squad-more-wrap anim" id="squad-more-wrap" style="--d: 0.35s">
+          <button type="button" class="see-more-achievements-btn squad-toggle-btn" id="squad-load-more-btn">
+            <span class="btn-left">
+              <i class="fa-solid fa-users"></i>
+              <span class="btn-text" id="squad-more-text">Show More Players</span>
+            </span>
+            <span class="btn-toggle-badge">
+              <span class="toggle-label" id="squad-more-badge">Show All</span>
+              <i class="fa-solid fa-chevron-down toggle-icon"></i>
+            </span>
+          </button>
+          <button type="button" class="squad-collapse-btn hidden" id="squad-collapse-btn">
+            <i class="fa-solid fa-chevron-up"></i>
+            <span>Show Fewer Players</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+            <!-- SECTION 6: MEDIA (ACTION PHOTOS FIRST, THEN YOUTUBE HIGHLIGHTS) -->
+    <section class="section" id="media-section" data-index="5">
       <div class="section-content gallery-content">
         
         <div class="section-header">
           <div class="gallery-badge anim" style="--d: 0.05s">
-            <i class="fa-solid fa-camera"></i>
-            <span>Action Shots &bull; Click any photo for Fullscreen Viewer</span>
+            <i class="fa-solid fa-photo-film"></i>
+            <span>Photos &amp; Videos &bull; Kondackal Boat Club</span>
           </div>
-          <h2 class="section-title anim" style="--d: 0.1s">Gallery</h2>
-          <p class="section-subtitle anim" style="--d: 0.15s">Moments of speed, teamwork, and championship glory &bull; Use &lt; &gt; arrows to browse</p>
+          <h2 class="section-title anim" style="--d: 0.1s">Media</h2>
+          <p class="section-subtitle anim" style="--d: 0.15s">Action shots &amp; top race videos from @KbcKondackal</p>
         </div>
 
-        <!-- Open Photo Grid (Pure Images • No Clunky Boxes • Next/Prev Lightbox) -->
-        <div class="gallery-grid anim" style="--d: 0.2s">
-          <!-- Photo 1: Oars Lineup -->
-          <div class="gallery-item" data-index="0" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-oars-lineup.jpg" alt="KBC Rowers with Traditional Oars" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
-              </div>
+        <div class="gallery-year-toolbar anim" style="--d: 0.18s">
+          <div class="squad-toolbar-title">
+            <i class="fa-solid fa-camera"></i>
+            <span>Action Photos</span>
+            <span class="squad-showing-pill" id="gallery-year-pill">All Seasons</span>
+          </div>
+          <div class="squad-filter-group" role="tablist" aria-label="Filter gallery photos by season year">
+            <button type="button" class="squad-filter-btn gallery-year-btn active" data-gallery-year="all">All</button>
+            <button type="button" class="squad-filter-btn gallery-year-btn" data-gallery-year="2026">2026</button>
+            <button type="button" class="squad-filter-btn gallery-year-btn" data-gallery-year="2025">2025</button>
+            <button type="button" class="squad-filter-btn gallery-year-btn" data-gallery-year="2024">2024</button>
+          </div>
+        </div>
+
+        <!-- Open Photo Grid (Year-Wise • Next/Prev Lightbox) -->
+        <div class="gallery-grid anim" id="gallery-grid" style="--d: 0.2s"></div>
+
+        <!-- Gallery Expand / Collapse Controls -->
+        <div class="squad-more-wrap anim" id="gallery-more-wrap" style="--d: 0.24s; display: none;">
+          <button type="button" class="see-more-achievements-btn squad-toggle-btn" id="gallery-load-more-btn">
+            <span class="btn-left">
+              <i class="fa-solid fa-images"></i>
+              <span class="btn-text" id="gallery-more-text">Show More Photos</span>
+            </span>
+            <span class="btn-toggle-badge">
+              <span class="toggle-label" id="gallery-more-badge">Show All</span>
+              <i class="fa-solid fa-chevron-down toggle-icon"></i>
+            </span>
+          </button>
+          <button type="button" class="squad-collapse-btn hidden" id="gallery-collapse-btn">
+            <i class="fa-solid fa-chevron-up"></i>
+            <span>Show Fewer Photos</span>
+          </button>
+        </div>
+
+        <!-- Most-Viewed YouTube Highlights (Clicking opens YouTube video) -->
+        <div class="yt-highlights-panel anim" id="media-highlights" style="--d: 0.25s; margin-top: clamp(22px, 3.5vh, 34px); margin-bottom: 0;">
+          <div class="yt-highlights-head">
+            <div class="yt-highlights-title-wrap">
+              <h3 class="yt-highlights-title">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Top YouTube Videos</span>
+              </h3>
+              <span class="yt-highlights-badge"><i class="fa-solid fa-fire"></i> Most Viewed</span>
             </div>
+            <a href="https://youtube.com/@kbckondackal?si=2U1RKUWqUqLGcOPI" target="_blank" rel="noopener" class="yt-channel-btn">
+              <i class="fa-brands fa-youtube"></i>
+              <span>Visit Channel</span>
+            </a>
           </div>
 
-          <!-- Photo 2: Race Crew Action -->
-          <div class="gallery-item" data-index="1" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-race-crew.jpg" alt="KBC Crew Rowing in Race" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
+          <div class="yt-highlights-grid">
+            <a href="https://www.youtube.com/watch?v=QdMA48YTOYw" target="_blank" rel="noopener" class="yt-video-card" aria-label="Watch ഒന്നാമത് അരീത്തോട് ജലോത്സവം on YouTube">
+              <div class="yt-thumb-wrap">
+                <img src="https://i.ytimg.com/vi/QdMA48YTOYw/hqdefault.jpg" alt="ഒന്നാമത് അരീത്തോട് ജലോത്സവം || 08.09.2025 || PG x Punnathra Purackal" class="yt-thumb-img" loading="lazy">
+                <div class="yt-play-overlay"><span class="yt-play-circle"><i class="fa-solid fa-play"></i></span></div>
+                <span class="yt-duration-pill">3:45</span>
               </div>
-            </div>
+              <div class="yt-card-body">
+                <h4 class="yt-card-title">ഒന്നാമത് അരീത്തോട് ജലോത്സവം || 08.09.2025 || PG 🔥× PUNNATHRA PURACKAL</h4>
+                <div class="yt-card-meta">
+                  <span>@KbcKondackal</span>
+                  <span class="yt-watch-cta">Watch <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=97dAsIjx1Z8" target="_blank" rel="noopener" class="yt-video-card" aria-label="Watch 40th Santhosh Trophy Boat Race 2025 on YouTube">
+              <div class="yt-thumb-wrap">
+                <img src="https://i.ytimg.com/vi/97dAsIjx1Z8/hqdefault.jpg" alt="40th Santhosh Trophy Boat Race 2025 Chennithala Veppu B grade Final" class="yt-thumb-img" loading="lazy">
+                <div class="yt-play-overlay"><span class="yt-play-circle"><i class="fa-solid fa-play"></i></span></div>
+                <span class="yt-duration-pill">4:12</span>
+              </div>
+              <div class="yt-card-body">
+                <h4 class="yt-card-title">40th Santhosh Trophy Boat Race 2025, Chennithala Veppu B Grade Final 🔥</h4>
+                <div class="yt-card-meta">
+                  <span>@KbcKondackal</span>
+                  <span class="yt-watch-cta">Watch <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=jQa1Ms9PNNw" target="_blank" rel="noopener" class="yt-video-card" aria-label="Watch Champakulam Moolam Boat Race 2025 on YouTube">
+              <div class="yt-thumb-wrap">
+                <img src="https://i.ytimg.com/vi/jQa1Ms9PNNw/hqdefault.jpg" alt="Champakulam Moolam Boat Race 2025 Veppu B grade Heats" class="yt-thumb-img" loading="lazy">
+                <div class="yt-play-overlay"><span class="yt-play-circle"><i class="fa-solid fa-play"></i></span></div>
+                <span class="yt-duration-pill">7:16</span>
+              </div>
+              <div class="yt-card-body">
+                <h4 class="yt-card-title">Champakulam Moolam Boat Race 2025 &bull; Veppu B Grade Heats 💪</h4>
+                <div class="yt-card-meta">
+                  <span>@KbcKondackal</span>
+                  <span class="yt-watch-cta">Watch <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+              </div>
+            </a>
           </div>
 
-          <!-- Photo 3: Leader Cheer -->
-          <div class="gallery-item" data-index="2" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-cheer.jpg" alt="KBC Leader Cheering with Horns" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
-              </div>
-            </div>
+          <div class="yt-sub-label">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Top Shorts</span>
           </div>
 
-          <!-- Photo 4: Oar 37 -->
-          <div class="gallery-item" data-index="3" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-oar-37.jpg" alt="Kondackal Boat Club Oar 37" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
+          <div class="yt-highlights-grid shorts-row">
+            <a href="https://www.youtube.com/shorts/8xi6MOGYqVE" target="_blank" rel="noopener" class="yt-video-card" aria-label="Watch Moolam Boat Race 2026 Short on YouTube">
+              <div class="yt-thumb-wrap is-short">
+                <img src="https://i.ytimg.com/vi/8xi6MOGYqVE/hqdefault.jpg" alt="Back to the waters. Back to the fight. Moolam Boat Race 2026" class="yt-thumb-img" loading="lazy">
+                <div class="yt-play-overlay"><span class="yt-play-circle"><i class="fa-solid fa-play"></i></span></div>
               </div>
-            </div>
-          </div>
+              <div class="yt-card-body">
+                <h4 class="yt-card-title">Back to the waters. Moolam Boat Race 2026 ❤️🔥</h4>
+                <div class="yt-card-meta"><span>Short</span><span class="yt-watch-cta">Play <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+              </div>
+            </a>
 
-          <!-- Photo 5: Crew Smile -->
-          <div class="gallery-item" data-index="4" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-crew-smile.jpg" alt="KBC Crew with White Headbands" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
+            <a href="https://www.youtube.com/shorts/68FccfWyKlM" target="_blank" rel="noopener" class="yt-video-card" aria-label="Watch Kondackal Boat Club journey Short on YouTube">
+              <div class="yt-thumb-wrap is-short">
+                <img src="https://i.ytimg.com/vi/68FccfWyKlM/hqdefault.jpg" alt="ചില പോരാട്ടങ്ങൾ ജയിക്കാനല്ല… നമ്മൾ ആരാണെന്ന് തെളിയിക്കാനാണ്" class="yt-thumb-img" loading="lazy">
+                <div class="yt-play-overlay"><span class="yt-play-circle"><i class="fa-solid fa-play"></i></span></div>
               </div>
-            </div>
-          </div>
+              <div class="yt-card-body">
+                <h4 class="yt-card-title">ചില പോരാട്ടങ്ങൾ ജയിക്കാനല്ല… നമ്മൾ ആരാണെന്ന് തെളിയിക്കാനാണ്</h4>
+                <div class="yt-card-meta"><span>Short</span><span class="yt-watch-cta">Play <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+              </div>
+            </a>
 
-          <!-- Photo 6: Trio Standing on Stern -->
-          <div class="gallery-item" data-index="5" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-trio-standing.jpg" alt="Three Oarsmen Standing on Boat Stern" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
+            <a href="https://www.youtube.com/shorts/LEck5FnTA6g" target="_blank" rel="noopener" class="yt-video-card" aria-label="Watch KBC Vallamkali Short on YouTube">
+              <div class="yt-thumb-wrap is-short">
+                <img src="https://i.ytimg.com/vi/LEck5FnTA6g/hqdefault.jpg" alt="KBC Vallamkali Kuttanad Alappuzha Short" class="yt-thumb-img" loading="lazy">
+                <div class="yt-play-overlay"><span class="yt-play-circle"><i class="fa-solid fa-play"></i></span></div>
               </div>
-            </div>
-          </div>
+              <div class="yt-card-body">
+                <h4 class="yt-card-title">KBC #vallamkali #kuttanad #alappuzha #ntbr</h4>
+                <div class="yt-card-meta"><span>Short</span><span class="yt-watch-cta">Play <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+              </div>
+            </a>
 
-          <!-- Photo 7: Rower Focus -->
-          <div class="gallery-item" data-index="6" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-rower-focus.jpg" alt="Rower Intense Focus on Water" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
+            <a href="https://www.youtube.com/shorts/gtfYDqNV5A8" target="_blank" rel="noopener" class="yt-video-card" aria-label="Watch KBC comeback Short on YouTube">
+              <div class="yt-thumb-wrap is-short">
+                <img src="https://i.ytimg.com/vi/gtfYDqNV5A8/hqdefault.jpg" alt="We'll be back stronger faster and hungrier than ever" class="yt-thumb-img" loading="lazy">
+                <div class="yt-play-overlay"><span class="yt-play-circle"><i class="fa-solid fa-play"></i></span></div>
               </div>
-            </div>
-          </div>
-
-          <!-- Photo 8: Stern Leaders -->
-          <div class="gallery-item" data-index="7" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery-stern-leaders.jpg" alt="Rowers with Horns at Boat Stern" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
+              <div class="yt-card-body">
+                <h4 class="yt-card-title">This is not the end — we&rsquo;ll be back stronger &amp; faster! 💪🚤</h4>
+                <div class="yt-card-meta"><span>Short</span><span class="yt-watch-cta">Play <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
               </div>
-            </div>
-          </div>
-
-          <!-- Photo 9: Backwater Racing -->
-          <div class="gallery-item" data-index="8" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery1.jpg" alt="Kondackal Boat Club racing on the backwaters" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 10: Sprint on Water -->
-          <div class="gallery-item" data-index="9" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery3.jpg" alt="KBC snake boat sprinting with explosive speed" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 11: Decorated Golden Stern -->
-          <div class="gallery-item" data-index="10" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery4.jpg" alt="KBC crew standing proudly on golden stern" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 12: Trophy Celebration -->
-          <div class="gallery-item" data-index="11" role="button" tabindex="0" title="Click to view full photo">
-            <div class="gallery-img-container">
-              <img src="assets/gallery2.jpg" alt="KBC team celebrating championship victory" class="gallery-img" loading="lazy">
-              <div class="gallery-zoom-overlay">
-                <i class="fa-solid fa-expand"></i>
-                <span>View</span>
-              </div>
-            </div>
+            </a>
           </div>
         </div>
 
       </div>
     </section>
 
-        <!-- SECTION 6: CLUB STORE (5 AUTHENTIC OFFICIAL EDITIONS) -->
-    <section class="section" id="store-section" data-index="5">
+        <!-- SECTION 7: CLUB STORE (5 AUTHENTIC OFFICIAL EDITIONS) -->
+    <section class="section" id="store-section" data-index="6">
       <div class="section-content store-content">
         
         <div class="section-header">
@@ -1139,7 +1228,7 @@
           <div class="store-card" data-product="KBC Fire Red Edition Jersey" data-price="360" data-tagline="Wear The Pride. Row As One.">
             <div class="store-badge red-badge">Race Edition &bull; Red Pride</div>
             <div class="store-img-wrap" title="Click to view full poster" role="button" tabindex="0">
-              <img src="assets/kit-red-poster.jpg" alt="KBC Fire Red Official Jersey" class="store-img">
+              <img src="assets/kit-red-poster.jpg" alt="KBC Fire Red Official Jersey" class="store-img" loading="lazy" decoding="async">
               <div class="store-zoom-overlay">
                 <i class="fa-solid fa-expand"></i>
                 <span>View Poster</span>
@@ -1177,7 +1266,7 @@
           <div class="store-card" data-product="KBC Neon Green Edition Jersey" data-price="360" data-tagline="Wear The Pride. Row As One.">
             <div class="store-badge green-badge">New Release &bull; Green Camo</div>
             <div class="store-img-wrap" title="Click to view full poster" role="button" tabindex="0">
-              <img src="assets/kit-green-poster.jpg" alt="KBC Neon Green Official Jersey" class="store-img">
+              <img src="assets/kit-green-poster.jpg" alt="KBC Neon Green Official Jersey" class="store-img" loading="lazy" decoding="async">
               <div class="store-zoom-overlay">
                 <i class="fa-solid fa-expand"></i>
                 <span>View Poster</span>
@@ -1215,7 +1304,7 @@
           <div class="store-card" data-product="Official White Polo Kit" data-price="360" data-tagline="Together We Row, Together We Win.">
             <div class="store-badge">Official Match Kit</div>
             <div class="store-img-wrap" title="Click to view full kit photo" role="button" tabindex="0">
-              <img src="assets/kit-white-poster.jpg" alt="KBC Official Kit White Polo Jersey" class="store-img">
+              <img src="assets/kit-white-poster.jpg" alt="KBC Official Kit White Polo Jersey" class="store-img" loading="lazy" decoding="async">
               <div class="store-zoom-overlay">
                 <i class="fa-solid fa-expand"></i>
                 <span>View Full Photo</span>
@@ -1253,7 +1342,7 @@
           <div class="store-card" data-product="Flame Edition Yellow Jersey" data-price="360" data-tagline="Speed, Heat and Power.">
             <div class="store-badge race-badge">Race Edition</div>
             <div class="store-img-wrap" title="Click to view full kit photo" role="button" tabindex="0">
-              <img src="assets/kit-yellow.jpg" alt="KBC Flame Yellow & Red Racing Jersey" class="store-img">
+              <img src="assets/kit-yellow.jpg" alt="KBC Flame Yellow & Red Racing Jersey" class="store-img" loading="lazy" decoding="async">
               <div class="store-zoom-overlay">
                 <i class="fa-solid fa-expand"></i>
                 <span>View Full Photo</span>
@@ -1291,7 +1380,7 @@
           <div class="store-card" data-product="Waves Edition Blue Jersey" data-price="360" data-tagline="Backwater Spirit & Devoted Pride.">
             <div class="store-badge supporters-badge">Supporters Edition</div>
             <div class="store-img-wrap" title="Click to view full kit photo" role="button" tabindex="0">
-              <img src="assets/kit-blue.jpg" alt="KBC Waves Blue & White Supporters Jersey" class="store-img">
+              <img src="assets/kit-blue.jpg" alt="KBC Waves Blue & White Supporters Jersey" class="store-img" loading="lazy" decoding="async">
               <div class="store-zoom-overlay">
                 <i class="fa-solid fa-expand"></i>
                 <span>View Full Photo</span>
@@ -1344,8 +1433,8 @@
       </div>
     </section>
 
-    <!-- SECTION 7: CONTACT & FOOTER (CLICKABLE 6-COLUMN CARDS WITH BRAND COLORS) -->
-    <section class="section" id="contact-section" data-index="6">
+    <!-- SECTION 8: CONTACT & FOOTER (CLICKABLE 6-COLUMN CARDS WITH BRAND COLORS) -->
+    <section class="section" id="contact-section" data-index="7">
       <div class="section-content contact-content">
         
         <div class="section-header">
@@ -1454,8 +1543,8 @@
   </div>
 
   <!-- Custom Scripts -->
-  <script src="main.js?v=4.6"></script>
-  <script src="ui.js?v=4.6"></script>
-  <script src="snow.js?v=6.0"></script>
+  <script src="squad-data.js?v=2" defer></script>
+  <script src="main.js?v=5.9" defer></script>
+  <script src="ui.js?v=5.2" defer></script>
 </body>
 </html>

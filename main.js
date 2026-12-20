@@ -60,31 +60,75 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ==========================================================================
-     CUSTOM SMOOTH SCROLL ANIMATOR
+     CUSTOM SMOOTH SCROLL ANIMATOR (Cancellable, Zero Fighting)
      ========================================================================== */
-  function customSmoothScroll(targetScrollTop, duration = 400, onComplete) {
+  let scrollAnimId = null;
+
+  function cancelSmoothScroll() {
+    if (scrollAnimId !== null) {
+      cancelAnimationFrame(scrollAnimId);
+      scrollAnimId = null;
+    }
+    isNavigatingViaClick = false;
+  }
+
+  function customSmoothScroll(targetScrollTop, duration = 420, onComplete) {
     if (!container) return;
+    cancelSmoothScroll();
+    const clampedTarget = Math.max(0, Math.min(targetScrollTop, container.scrollHeight - container.clientHeight));
     const start = container.scrollTop;
-    const change = targetScrollTop - start;
+    const change = clampedTarget - start;
+    if (Math.abs(change) < 2) {
+      if (onComplete) onComplete();
+      return;
+    }
     const startTime = performance.now();
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      container.scrollTop = clampedTarget;
+      if (onComplete) onComplete();
+      return;
+    }
 
     function animateScroll(currentTime) {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const ease = progress < 0.5 
-        ? 2 * progress * progress 
-        : -1 + (4 - 2 * progress) * progress;
+      // Smooth cubic ease-out feels snappier and never overshoots
+      const ease = 1 - Math.pow(1 - progress, 3);
 
       container.scrollTop = start + change * ease;
 
-      if (elapsed < duration) {
-        requestAnimationFrame(animateScroll);
+      if (progress < 1) {
+        scrollAnimId = requestAnimationFrame(animateScroll);
       } else {
+        scrollAnimId = null;
         if (onComplete) onComplete();
       }
     }
 
-    requestAnimationFrame(animateScroll);
+    scrollAnimId = requestAnimationFrame(animateScroll);
+  }
+
+  if (container) {
+    ["wheel", "touchstart", "pointerdown"].forEach((evt) => {
+      container.addEventListener(evt, () => {
+        if (scrollAnimId !== null) cancelSmoothScroll();
+      }, { passive: true });
+    });
+  }
+
+  // Pause background video when tab is hidden or user prefers reduced motion
+  const bgVideo = document.querySelector(".bg-video");
+  if (bgVideo) {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      bgVideo.pause();
+    } else {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) bgVideo.pause();
+        else bgVideo.play().catch(() => {});
+      });
+    }
   }
 
   function smoothScrollToSection(targetId, onComplete) {
@@ -93,25 +137,41 @@ document.addEventListener("DOMContentLoaded", () => {
       targetSection = document.getElementById("achievements-section");
     }
     if (targetSection && container) {
-      customSmoothScroll(targetSection.offsetTop, 400, onComplete);
+      const offset = targetId === "media-highlights"
+        ? Math.max(0, targetSection.getBoundingClientRect().top + container.scrollTop - 86)
+        : targetSection.offsetTop;
+      customSmoothScroll(offset, 420, onComplete);
     }
   }
 
   /* ==========================================================================
-     CLEAN NAVIGATION & SCROLL SPY (Permanent Fix for Store Dots)
+     CLEAN NAVIGATION & CACHED, rAF-THROTTLED SCROLL SPY
      ========================================================================== */
   const navTargets = [
     "hero-section",
     "about-section",
     "achievements-section",
+    "committee-section",
     "team-section",
-    "gallery-section",
+    "media-section",
     "store-section",
     "contact-section"
   ];
 
+  let cachedSectionTops = [];
+  let cachedMaxScroll = 0;
+
+  function refreshSectionOffsets() {
+    if (!container) return;
+    cachedSectionTops = navTargets.map((id) => {
+      const el = document.getElementById(id);
+      return el ? el.offsetTop : Infinity;
+    });
+    cachedMaxScroll = Math.max(0, container.scrollHeight - (container.clientHeight || window.innerHeight));
+  }
+
   function setActiveNavIndex(index) {
-    if (index < 0 || index >= navTargets.length) return;
+    if (index < 0 || index >= navTargets.length || index === currentActiveIndex && navLinks[index]?.classList.contains("active")) return;
     currentActiveIndex = index;
     navLinks.forEach((link, idx) => {
       link.classList.toggle("active", idx === index);
@@ -127,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       let targetId = link.getAttribute("data-target") || "";
       if (targetId === "achievement-1") targetId = "achievements-section";
-      
+
       const targetIdx = navTargets.indexOf(targetId);
       if (targetIdx !== -1) {
         setActiveNavIndex(targetIdx);
@@ -135,33 +195,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
       isNavigatingViaClick = true;
       smoothScrollToSection(targetId, () => {
-        setTimeout(() => {
-          isNavigatingViaClick = false;
-          if (targetIdx !== -1) {
-            setActiveNavIndex(targetIdx);
-          }
-        }, 80);
+        isNavigatingViaClick = false;
+        if (targetIdx !== -1) {
+          setActiveNavIndex(targetIdx);
+        }
+        try {
+          history.replaceState(null, "", `#${targetId}`);
+        } catch (err) {}
       });
     });
   });
 
+  // Also smooth-scroll hero CTA anchors ("About Us", "Watch Highlights")
+  document.querySelectorAll('.cta-group a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const href = anchor.getAttribute("href") || "";
+      const targetId = href.slice(1);
+      if (!targetId || !document.getElementById(targetId)) return;
+      e.preventDefault();
+      const mappedSection = targetId === "media-highlights" ? "media-section" : targetId;
+      const targetIdx = navTargets.indexOf(mappedSection);
+      if (targetIdx !== -1) setActiveNavIndex(targetIdx);
+      isNavigatingViaClick = true;
+      smoothScrollToSection(targetId, () => {
+        isNavigatingViaClick = false;
+        if (targetIdx !== -1) setActiveNavIndex(targetIdx);
+        try {
+          history.replaceState(null, "", `#${targetId}`);
+        } catch (err) {}
+      });
+    });
+  });
+
+  let scrollSpyRaf = null;
   function updateActiveNavLink() {
     if (!container || isNavigatingViaClick) return;
+    if (!cachedSectionTops.length) refreshSectionOffsets();
 
     const scrollTop = container.scrollTop;
     const viewportHeight = container.clientHeight || window.innerHeight;
 
-    if (container.scrollHeight - (scrollTop + viewportHeight) < 50) {
-      setActiveNavIndex(6); // Contact
+    if (cachedMaxScroll - scrollTop < 50) {
+      setActiveNavIndex(navTargets.length - 1);
       return;
     }
 
     const scrollMarker = scrollTop + viewportHeight * 0.42;
     let bestIndex = 0;
 
-    for (let i = 0; i < navTargets.length; i++) {
-      const el = document.getElementById(navTargets[i]);
-      if (el && scrollMarker >= el.offsetTop) {
+    for (let i = 0; i < cachedSectionTops.length; i++) {
+      if (scrollMarker >= cachedSectionTops[i]) {
         bestIndex = i;
       }
     }
@@ -169,8 +252,28 @@ document.addEventListener("DOMContentLoaded", () => {
     setActiveNavIndex(bestIndex);
   }
 
+  function scheduleScrollSpy() {
+    if (scrollSpyRaf !== null || isNavigatingViaClick) return;
+    scrollSpyRaf = requestAnimationFrame(() => {
+      scrollSpyRaf = null;
+      updateActiveNavLink();
+    });
+  }
+
   if (container) {
-    container.addEventListener("scroll", updateActiveNavLink);
+    container.addEventListener("scroll", scheduleScrollSpy, { passive: true });
+    window.addEventListener("resize", () => {
+      refreshSectionOffsets();
+      scheduleScrollSpy();
+    }, { passive: true });
+    window.addEventListener("load", refreshSectionOffsets, { once: true });
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(refreshSectionOffsets);
+      navTargets.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) ro.observe(el);
+      });
+    }
   }
 
   /* ==========================================================================
@@ -581,11 +684,43 @@ document.addEventListener("DOMContentLoaded", () => {
     galleryModal.setAttribute("aria-hidden", "false");
   }
 
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function exitFullscreenSafe() {
+    if (!getFullscreenElement()) return;
+    try {
+      if (document.exitFullscreen) {
+        const res = document.exitFullscreen();
+        if (res && typeof res.catch === "function") res.catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (err) {}
+  }
+
+  const modalFsBtn = document.getElementById("modal-fs-btn");
+  function updateFullscreenButtonState() {
+    if (!modalFsBtn) return;
+    const isFs = Boolean(getFullscreenElement()) || Boolean(galleryModal && galleryModal.classList.contains("is-expanded"));
+    const icon = modalFsBtn.querySelector("i");
+    if (icon) {
+      icon.classList.toggle("fa-expand", !isFs);
+      icon.classList.toggle("fa-compress", isFs);
+    }
+    modalFsBtn.setAttribute("aria-label", isFs ? "Exit Fullscreen" : "Toggle Fullscreen");
+    modalFsBtn.setAttribute("title", isFs ? "Exit Fullscreen (F)" : "Toggle Fullscreen (F)");
+  }
+
   function closeGalleryModal() {
     if (!galleryModal) return;
+    galleryModal.classList.remove("is-expanded");
+    exitFullscreenSafe();
     galleryModal.classList.add("hidden");
     galleryModal.setAttribute("aria-hidden", "true");
     if (modalOrderBtn) modalOrderBtn.classList.add("hidden");
+    updateFullscreenButtonState();
     setTimeout(() => {
       if (galleryModal.classList.contains("hidden") && modalImg) {
         modalImg.src = "";
@@ -593,22 +728,39 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 250);
   }
 
-    // Fullscreen Button & Toggle (F key or button click)
-  const modalFsBtn = document.getElementById("modal-fs-btn");
+  // Fullscreen Button & Toggle (F key, button click, or double click)
   function toggleLightboxFullscreen() {
     if (!galleryModal) return;
-    if (!document.fullscreenElement) {
-      if (galleryModal.requestFullscreen) {
-        galleryModal.requestFullscreen().catch(() => {});
-      } else if (galleryModal.webkitRequestFullscreen) {
-        galleryModal.webkitRequestFullscreen();
+    const fsEl = getFullscreenElement();
+    if (!fsEl && !galleryModal.classList.contains("is-expanded")) {
+      try {
+        if (galleryModal.requestFullscreen) {
+          const res = galleryModal.requestFullscreen();
+          if (res && typeof res.catch === "function") {
+            res.catch(() => {
+              galleryModal.classList.add("is-expanded");
+              updateFullscreenButtonState();
+            });
+          }
+        } else if (galleryModal.webkitRequestFullscreen) {
+          galleryModal.webkitRequestFullscreen();
+        } else {
+          galleryModal.classList.add("is-expanded");
+          updateFullscreenButtonState();
+        }
+      } catch (err) {
+        galleryModal.classList.add("is-expanded");
+        updateFullscreenButtonState();
       }
     } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
+      galleryModal.classList.remove("is-expanded");
+      exitFullscreenSafe();
+      updateFullscreenButtonState();
     }
   }
+
+  document.addEventListener("fullscreenchange", updateFullscreenButtonState);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenButtonState);
 
   if (modalFsBtn) {
     modalFsBtn.addEventListener("click", (e) => {
@@ -679,20 +831,225 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   }
 
-  // Bind Gallery items to Lightbox Modal
-  const galleryItems = document.querySelectorAll(".gallery-item, .gallery-card");
-  galleryItems.forEach((item, idx) => {
-    const itemIndex = item.hasAttribute("data-index") ? parseInt(item.getAttribute("data-index")) : idx;
-    item.addEventListener("click", () => {
-      openGalleryModalWithList(galleryImages, itemIndex);
-    });
-    item.addEventListener("keydown", (e) => {
+  // Year-Wise Gallery (2026 / 2025 / 2024)
+  const gallery2024Images = [
+    {
+      src: "assets/gallery/2024/kbc-2024-01.webp",
+      alt: "Kondackal Boat Club debut 2024 season racing across Kerala backwaters",
+      title: "2024 Season Racing Sprint",
+      pos: "center center"
+    },
+    {
+      src: "assets/gallery/2024/kbc-2024-02.webp",
+      alt: "Kondackal Boat Club 2024 crew rowing past spectator boats",
+      title: "2024 Season Crew Power",
+      pos: "center center"
+    },
+    {
+      src: "assets/gallery/2024/kbc-2024-03.webp",
+      alt: "Kondackal Boat Club 2024 oarsmen in full synchronized stroke",
+      title: "2024 Synchronized Stroke",
+      pos: "center center"
+    },
+    {
+      src: "assets/gallery/2024/kbc-2024-04.webp",
+      alt: "Kondackal Boat Club decorated bow and lead rowers in 2024",
+      title: "2024 Decorated Bow",
+      pos: "center center"
+    },
+    {
+      src: "assets/gallery/2024/kbc-2024-05.webp",
+      alt: "Kondackal Boat Club stern masters and rowers during 2024 race",
+      title: "2024 Stern Masters",
+      pos: "center 58%"
+    },
+    {
+      src: "assets/gallery/2024/kbc-2024-06.webp",
+      alt: "Kondackal Boat Club race boat bow and reflection in 2024",
+      title: "2024 Boat Bow & Reflection",
+      pos: "center center"
+    },
+    {
+      src: "assets/gallery/2024/kbc-2024-07.webp",
+      alt: "Kondackal Boat Club 2024 official jersey on boat stern",
+      title: "2024 Season Jersey on Stern",
+      pos: "center 45%"
+    }
+  ];
+
+  const gallery2025Images = [
+    {
+      src: "assets/gallery/2025/kbc-2025-01.webp",
+      alt: "Kondackal Boat Club 2025 championship trophies and team celebration",
+      title: "2025 Season Trophies & Celebration",
+      pos: "center center"
+    },
+    {
+      src: "assets/gallery/2025/kbc-2025-02.webp",
+      alt: "Kondackal Boat Club 2025 crew team huddle before race",
+      title: "2025 Team Huddle",
+      pos: "center 40%"
+    },
+    ...Array.from({ length: 20 }, (_, i) => {
+      const num = String(i + 3).padStart(2, "0");
+      return {
+        src: `assets/gallery/2025/kbc-2025-${num}.webp`,
+        alt: `Kondackal Boat Club 2025 season moment #${i + 3}`,
+        title: `2025 Season Photo ${i + 3}`,
+        pos: "center 30%"
+      };
+    })
+  ];
+
+  const allGalleryImages = [...galleryImages, ...gallery2025Images, ...gallery2024Images];
+
+  const galleryByYear = {
+    "all": allGalleryImages,
+    "2026": galleryImages,
+    "2025": gallery2025Images,
+    "2024": gallery2024Images
+  };
+
+  const GALLERY_PAGE_SIZE = 12;
+  const galleryGridEl = document.getElementById("gallery-grid");
+  const galleryYearPill = document.getElementById("gallery-year-pill");
+  const galleryYearBtns = document.querySelectorAll(".gallery-year-btn");
+  const galleryMoreWrap = document.getElementById("gallery-more-wrap");
+  const galleryLoadMoreBtn = document.getElementById("gallery-load-more-btn");
+  const galleryMoreText = document.getElementById("gallery-more-text");
+  const galleryMoreBadge = document.getElementById("gallery-more-badge");
+  const galleryCollapseBtn = document.getElementById("gallery-collapse-btn");
+
+  let activeGalleryYear = "all";
+  let visibleGalleryCount = GALLERY_PAGE_SIZE;
+  let lastGalleryYear = null;
+  let lastGalleryCount = 0;
+
+  function createGalleryItemEl(item, idx, fullList) {
+    const el = document.createElement("div");
+    el.className = "gallery-item";
+    el.setAttribute("data-index", String(idx));
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("title", "Click to view full photo");
+    el.innerHTML = `
+      <div class="gallery-img-container">
+        <img src="${item.src}" alt="${item.alt}" class="gallery-img" loading="lazy" decoding="async"${item.pos ? ` style="object-position: ${item.pos};"` : ""}>
+        <div class="gallery-zoom-overlay">
+          <i class="fa-solid fa-expand"></i>
+          <span>View</span>
+        </div>
+      </div>
+    `;
+    const openItem = () => openGalleryModalWithList(fullList, idx);
+    el.addEventListener("click", openItem);
+    el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openGalleryModalWithList(galleryImages, itemIndex);
+        openItem();
       }
     });
+    return el;
+  }
+
+  function selectGalleryYear(year) {
+    activeGalleryYear = year;
+    visibleGalleryCount = GALLERY_PAGE_SIZE;
+    galleryYearBtns.forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-gallery-year") === year);
+    });
+    renderGalleryByYear(year, false);
+  }
+
+  function renderGalleryByYear(year, appendOnly = false) {
+    const list = galleryByYear[year] || [];
+    const total = list.length;
+    const showing = Math.min(visibleGalleryCount, total);
+    const labelPrefix = year === "all" ? "All Seasons" : `${year} Season`;
+
+    if (galleryYearPill) {
+      galleryYearPill.textContent = total
+        ? `${labelPrefix} • Showing ${showing} of ${total}`
+        : `${labelPrefix} • Coming Soon`;
+    }
+    if (!galleryGridEl) return;
+
+    if (!total) {
+      galleryGridEl.textContent = "";
+      if (galleryMoreWrap) galleryMoreWrap.style.display = "none";
+      refreshSectionOffsets();
+      return;
+    }
+
+    const sameYear = lastGalleryYear === year;
+    const canTrim = sameYear && showing < lastGalleryCount && galleryGridEl.children.length > showing;
+    const canAppend = appendOnly && sameYear && showing > lastGalleryCount;
+
+    if (canTrim) {
+      while (galleryGridEl.children.length > showing) {
+        galleryGridEl.lastElementChild.remove();
+      }
+    } else if (canAppend) {
+      const frag = document.createDocumentFragment();
+      for (let idx = lastGalleryCount; idx < showing; idx++) {
+        frag.appendChild(createGalleryItemEl(list[idx], idx, list));
+      }
+      galleryGridEl.appendChild(frag);
+    } else {
+      galleryGridEl.textContent = "";
+      const frag = document.createDocumentFragment();
+      for (let idx = 0; idx < showing; idx++) {
+        frag.appendChild(createGalleryItemEl(list[idx], idx, list));
+      }
+      galleryGridEl.appendChild(frag);
+    }
+
+    lastGalleryYear = year;
+    lastGalleryCount = showing;
+
+    if (galleryMoreWrap && galleryLoadMoreBtn && galleryCollapseBtn) {
+      const hasMore = showing < total;
+      const canCollapse = showing > GALLERY_PAGE_SIZE;
+      galleryLoadMoreBtn.style.display = hasMore ? "flex" : "none";
+      galleryCollapseBtn.classList.toggle("hidden", !canCollapse);
+      if (hasMore && galleryMoreText && galleryMoreBadge) {
+        const remaining = total - showing;
+        galleryMoreText.textContent = `Show More Photos (${remaining} remaining)`;
+        galleryMoreBadge.textContent = "Show All";
+      }
+      galleryMoreWrap.style.display = (hasMore || canCollapse) ? "flex" : "none";
+    }
+
+    refreshSectionOffsets();
+  }
+
+  if (galleryLoadMoreBtn) {
+    galleryLoadMoreBtn.addEventListener("click", () => {
+      const total = (galleryByYear[activeGalleryYear] || []).length;
+      visibleGalleryCount = total;
+      renderGalleryByYear(activeGalleryYear, true);
+    });
+  }
+
+  if (galleryCollapseBtn) {
+    galleryCollapseBtn.addEventListener("click", () => {
+      visibleGalleryCount = GALLERY_PAGE_SIZE;
+      renderGalleryByYear(activeGalleryYear, false);
+      if (container && galleryGridEl) {
+        const toolbar = document.querySelector(".gallery-year-toolbar") || galleryGridEl;
+        const top = toolbar.getBoundingClientRect().top + container.scrollTop - 96;
+        customSmoothScroll(Math.max(0, top), 320);
+      }
+    });
+  }
+
+  galleryYearBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectGalleryYear(btn.getAttribute("data-gallery-year") || "all");
+    });
   });
+
+  renderGalleryByYear(activeGalleryYear);
 
   // Committee photo lightbox
   const committeePhotoCard = document.getElementById("open-committee-photo");
@@ -714,6 +1071,176 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  /* ==========================================================================
+     OUR TEAM / TRUSTED SQUAD 2026-27 (COVER + A-Z PLAYERS)
+     ========================================================================== */
+  const squadGrid = document.getElementById("squad-cards-grid");
+  const openSquadDeckBtn = document.getElementById("open-squad-deck-btn");
+  const jumpToCardsBtn = document.getElementById("jump-to-cards-btn");
+  const squadTotalCount = document.getElementById("squad-total-count");
+  const squadShowingPill = document.getElementById("squad-showing-pill");
+  const squadLoadMoreBtn = document.getElementById("squad-load-more-btn");
+  const squadMoreText = document.getElementById("squad-more-text");
+  const squadMoreBadge = document.getElementById("squad-more-badge");
+  const squadCollapseBtn = document.getElementById("squad-collapse-btn");
+  const squadMoreWrap = document.getElementById("squad-more-wrap");
+  const squadFilterBtns = document.querySelectorAll(".squad-filter-btn");
+
+  const allSquadPlayers = (Array.isArray(window.KBC_SQUAD_CARDS) ? [...window.KBC_SQUAD_CARDS] : [])
+    .sort((a, b) => (a.name || "").localeCompare(b.name || "", undefined, { sensitivity: "base" }));
+  const fullSquadDeck = allSquadPlayers.map((p) => ({ src: p.src, alt: p.alt, title: `${p.name} • ${p.role}` }));
+
+  const SQUAD_PAGE_SIZE = 12;
+  let currentSquadFilter = "all";
+  let visibleSquadCount = SQUAD_PAGE_SIZE;
+
+  function getFilteredSquad() {
+    if (currentSquadFilter === "all") return allSquadPlayers;
+    return allSquadPlayers.filter((p) => p.group === currentSquadFilter);
+  }
+
+  function createPlayerCardEl(player, modalIdx, modalList) {
+    const card = document.createElement("div");
+    card.className = "squad-card";
+    card.setAttribute("data-modal-idx", String(modalIdx));
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", player.alt);
+    card.innerHTML = `
+      <div class="squad-card-media">
+        <img src="${player.src}" alt="${player.alt}" class="squad-card-img" loading="lazy" decoding="async">
+        <div class="squad-card-overlay">
+          <i class="fa-solid fa-expand"></i>
+          <span>View</span>
+        </div>
+      </div>
+      <div class="squad-card-footer">
+        <span class="squad-card-label" title="${player.name}">${player.name}</span>
+        <span class="squad-card-tag">${player.role}</span>
+      </div>
+    `;
+    const openPlayer = () => openGalleryModalWithList(modalList, modalIdx);
+    card.addEventListener("click", openPlayer);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPlayer();
+      }
+    });
+    return card;
+  }
+
+  let lastRenderedFilter = null;
+  let lastRenderedCount = 0;
+
+  function renderSquadPlayers(appendOnly = false) {
+    if (!squadGrid) return;
+    const filtered = getFilteredSquad();
+    const total = filtered.length;
+    const showing = Math.min(visibleSquadCount, total);
+
+    if (squadTotalCount) {
+      squadTotalCount.textContent = String(allSquadPlayers.length);
+    }
+    if (squadShowingPill) {
+      squadShowingPill.textContent = `Showing ${showing} of ${total}`;
+    }
+
+    const modalList = currentSquadFilter === "all"
+      ? fullSquadDeck
+      : filtered.map((p) => ({ src: p.src, alt: p.alt, title: `${p.name} • ${p.role}` }));
+
+    const sameFilter = lastRenderedFilter === currentSquadFilter;
+    const canAppend = appendOnly && sameFilter && showing > lastRenderedCount;
+    const canTrim = sameFilter && showing < lastRenderedCount && squadGrid.children.length > showing;
+
+    if (canTrim) {
+      while (squadGrid.children.length > showing) {
+        squadGrid.lastElementChild.remove();
+      }
+    } else if (canAppend) {
+      const frag = document.createDocumentFragment();
+      for (let idx = lastRenderedCount; idx < showing; idx++) {
+        frag.appendChild(createPlayerCardEl(filtered[idx], idx, modalList));
+      }
+      squadGrid.appendChild(frag);
+    } else {
+      squadGrid.textContent = "";
+      const frag = document.createDocumentFragment();
+      for (let idx = 0; idx < showing; idx++) {
+        frag.appendChild(createPlayerCardEl(filtered[idx], idx, modalList));
+      }
+      squadGrid.appendChild(frag);
+    }
+
+    lastRenderedFilter = currentSquadFilter;
+    lastRenderedCount = showing;
+
+    if (squadMoreWrap && squadLoadMoreBtn && squadCollapseBtn) {
+      const hasMore = showing < total;
+      const canCollapse = showing > SQUAD_PAGE_SIZE;
+      squadLoadMoreBtn.style.display = hasMore ? "flex" : "none";
+      squadCollapseBtn.classList.toggle("hidden", !canCollapse);
+      if (hasMore && squadMoreText && squadMoreBadge) {
+        const remaining = total - showing;
+        squadMoreText.textContent = `Show More Players (${remaining} remaining)`;
+        squadMoreBadge.textContent = "Show All";
+      }
+      squadMoreWrap.style.display = (hasMore || canCollapse) ? "flex" : "none";
+    }
+    refreshSectionOffsets();
+  }
+
+  if (openSquadDeckBtn) {
+    openSquadDeckBtn.addEventListener("click", () => {
+      openGalleryModalWithList(fullSquadDeck, 0);
+    });
+  }
+
+  if (jumpToCardsBtn && squadGrid) {
+    jumpToCardsBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (container) {
+        const toolbar = document.querySelector(".squad-toolbar") || squadGrid;
+        const top = toolbar.getBoundingClientRect().top + container.scrollTop - 96;
+        customSmoothScroll(Math.max(0, top), 380);
+      } else {
+        squadGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  if (squadLoadMoreBtn) {
+    squadLoadMoreBtn.addEventListener("click", () => {
+      visibleSquadCount = getFilteredSquad().length;
+      renderSquadPlayers(true);
+    });
+  }
+
+  if (squadCollapseBtn) {
+    squadCollapseBtn.addEventListener("click", () => {
+      visibleSquadCount = SQUAD_PAGE_SIZE;
+      renderSquadPlayers();
+      if (container) {
+        const toolbar = document.querySelector(".squad-toolbar") || squadGrid;
+        const top = toolbar.getBoundingClientRect().top + container.scrollTop - 96;
+        customSmoothScroll(Math.max(0, top), 320);
+      }
+    });
+  }
+
+  squadFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      squadFilterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentSquadFilter = btn.getAttribute("data-squad-filter") || "all";
+      visibleSquadCount = currentSquadFilter === "all" ? SQUAD_PAGE_SIZE : allSquadPlayers.length;
+      renderSquadPlayers();
+    });
+  });
+
+  renderSquadPlayers();
 
   if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeGalleryModal);
   if (modalBackdrop) modalBackdrop.addEventListener("click", closeGalleryModal);
@@ -786,15 +1313,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeGalleryModal);
-  if (modalBackdrop) modalBackdrop.addEventListener("click", closeGalleryModal);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && galleryModal && !galleryModal.classList.contains("hidden")) {
-      closeGalleryModal();
-    }
-  });
-
   // Initialize
+  refreshSectionOffsets();
   updateActiveNavLink();
 });

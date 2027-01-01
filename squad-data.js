@@ -181,6 +181,13 @@ window.KBC_SQUAD_CARDS = [
     "alt": "Bibin Binoy - Forward | Kondackal Boat Club"
   },
   {
+    "src": "assets/squad/cards/squad-bilin-lalichan.webp",
+    "name": "Bilin Lalichan",
+    "role": "Thaanathattu",
+    "group": "thaanathattu",
+    "alt": "Bilin Lalichan - Thaanathattu | Kondackal Boat Club"
+  },
+  {
     "src": "assets/squad/cards/squad-48.webp",
     "name": "Blesson T. Joseph",
     "role": "Mukanni",

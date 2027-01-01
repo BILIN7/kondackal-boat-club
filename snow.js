@@ -1,66 +1,86 @@
-// KBC Christmas: snowfall, navbar snow cap, and twinkling fairy lights.
+// KBC New Year snowfall. Falls over the page only (never over the navbar).
+// Switches itself off for good after 15 January 2027 (no edit needed).
 (function () {
+  "use strict";
+  // Everything here removes itself, no editing needed:
+  //   snowfall                      -> stops after 15 Jan 2027
+  //   New Year wish + gold navbar   -> removed after 31 Jan 2027
+  const SNOW_END = new Date(2027, 0, 16, 0, 0, 0); // local midnight ending 15 Jan
+  const WISH_END = new Date(2027, 1, 1, 0, 0, 0);  // local midnight ending 31 Jan
+  const KEY = "kbc-snow";
+  const root = document.documentElement;
+  const maxDelay = (t) => Math.max(0, Math.min(t - Date.now(), 2147483000));
+
+  /* ---------- New Year wish card + gold navbar (until 31 Jan) ---------- */
+  const removeWish = () => {
+    root.classList.remove("ny-theme");
+    document.querySelectorAll(".ny-wish").forEach((n) => n.remove());
+  };
+  if (Date.now() < WISH_END.getTime()) {
+    root.classList.add("ny-theme");
+    const anchor = document.querySelector("#hero-section .cta-group");
+    if (anchor && !document.querySelector(".ny-wish")) {
+      const wish = document.createElement("div");
+      wish.className = "ny-wish anim";
+      wish.style.setProperty("--d", "0.5s");
+      wish.setAttribute("role", "note");
+      wish.innerHTML =
+        '<div class="ny-wish-title"><span aria-hidden="true">\u2726</span> Happy New Year 2027 <span aria-hidden="true">\u2726</span></div>' +
+        '<div class="ny-wish-ml" lang="ml">\u0d0f\u0d35\u0d7c\u0d15\u0d4d\u0d15\u0d41\u0d02 \u0d39\u0d43\u0d26\u0d2f\u0d02 \u0d28\u0d3f\u0d31\u0d1e\u0d4d\u0d1e \u0d2a\u0d41\u0d24\u0d41\u0d35\u0d24\u0d4d\u0d38\u0d30\u0d3e\u0d36\u0d02\u0d38\u0d15\u0d7e</div>' +
+        '<div class="ny-wish-en">Wishing you a year of strong strokes and bright waters. <b>Kondackal Boat Club</b></div>';
+      anchor.insertAdjacentElement("afterend", wish);
+    }
+    setTimeout(removeWish, maxDelay(WISH_END.getTime()));
+  } else {
+    removeWish();
+  }
+
+  /* ---------- Snowfall (until 15 Jan) ---------- */
+  const cleanup = () => {
+    document.querySelectorAll("#snowfall-canvas, .snow-toggle-btn, .xmas-controls").forEach((n) => n.remove());
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  };
+  if (Date.now() >= SNOW_END.getTime()) { cleanup(); return; }
+
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const el = (tag, cls, html) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (html) node.innerHTML = html;
-    return node;
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html) n.innerHTML = html;
+    return n;
   };
 
-  const css = el("link");
-  css.rel = "stylesheet";
-  css.href = "christmas.css?v=11";
-  document.head.appendChild(css);
-
-  /* ---------- Navbar fairy lights (lightweight count on phones) ---------- */
-  const nav = document.querySelector(".header-container");
-  if (nav) nav.appendChild(el("div", "xmas-lights", "<i></i>".repeat(window.innerWidth < 720 ? 10 : 20)));
-
-  /* ---------- Snow (3 batched opacity layers + idle/hidden pause) ---------- */
   const canvas = el("canvas");
   canvas.id = "snowfall-canvas";
   canvas.setAttribute("aria-hidden", "true");
   document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d", { alpha: true });
-  let W = window.innerWidth, H = window.innerHeight, flakes = [], wind = 0, windTarget = 0, snowing = !still;
+  if (!ctx) { canvas.remove(); return; }
+
+  let W = window.innerWidth, H = window.innerHeight;
+  let flakes = [], wind = 0, windTarget = 0, snowing = !still;
   const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || W < 720;
 
   const flake = (fromTop) => {
     const z = Math.random();
-    return {
-      x: Math.random() * W,
-      y: fromTop ? -6 : Math.random() * H,
-      r: 0.8 + z * z * 2.1,
-      v: 0.38 + z * 1.0,
-      b: z < 0.34 ? 0 : z < 0.68 ? 1 : 2,
-      p: Math.random() * 6.3
-    };
+    return { x: Math.random() * W, y: fromTop ? -6 : Math.random() * H, r: 0.8 + z * z * 2.1, v: 0.38 + z, b: z < 0.34 ? 0 : z < 0.68 ? 1 : 2, p: Math.random() * 6.3 };
   };
-  let resizeTimer = null;
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = W < 720 ? 36 : lowPower ? 60 : 95;
+    const count = W < 720 ? 34 : lowPower ? 55 : 90;
     flakes = Array.from({ length: count }, () => flake(false));
   }
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(resize, 150);
-  }, { passive: true });
-  window.addEventListener("pointermove", (e) => {
-    if (W > 0) windTarget = (e.clientX / W - 0.5) * 1.2;
-  }, { passive: true });
+  let rt = null;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); }, { passive: true });
+  window.addEventListener("pointermove", (e) => { if (W > 0) windTarget = (e.clientX / W - 0.5) * 1.2; }, { passive: true });
   resize();
 
-  const bucketAlpha = [0.38, 0.62, 0.88];
-  function drawSnow(dt) {
+  const alpha = [0.38, 0.62, 0.88];
+  function draw(dt) {
     ctx.clearRect(0, 0, W, H);
-    if (!snowing) return;
     wind += (windTarget - wind) * 0.02 * dt;
     ctx.fillStyle = "#fff";
     const buckets = [[], [], []];
@@ -70,83 +90,59 @@
       f.x += (Math.sin(f.p) * 0.32 + wind * f.v) * dt;
       f.y += f.v * dt;
       if (f.y > H + 6) flakes[i] = flake(true);
-      if (f.x < 0) f.x += W;
-      else if (f.x >= W) f.x -= W;
-      buckets[f.b].push(flakes[i]);
+      if (f.x < 0) f.x += W; else if (f.x >= W) f.x -= W;
+      buckets[flakes[i].b].push(flakes[i]);
     }
     for (let b = 0; b < 3; b++) {
-      const list = buckets[b];
-      if (!list.length) continue;
-      ctx.globalAlpha = bucketAlpha[b];
+      if (!buckets[b].length) continue;
+      ctx.globalAlpha = alpha[b];
       ctx.beginPath();
-      for (let i = 0; i < list.length; i++) {
-        const f = list[i];
-        ctx.moveTo(f.x + f.r, f.y);
-        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-      }
+      for (const f of buckets[b]) { ctx.moveTo(f.x + f.r, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.2832); }
       ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
 
-  /* ---------- Snow Toggle Control ---------- */
-  const controls = el("div", "xmas-controls");
-  const snowBtn = el("button", "snow-toggle-btn", '<i class="fa-solid fa-snowflake"></i><span>Snow</span>');
-  snowBtn.type = "button";
-  snowBtn.setAttribute("aria-label", "Turn snowfall on or off");
-  controls.append(snowBtn);
-  document.body.appendChild(controls);
+  // Small on/off button (bottom-left)
+  const btn = el("button", "snow-toggle-btn", '<i class="fa-solid fa-snowflake" aria-hidden="true"></i><span>Snow</span>');
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Turn snowfall on or off");
+  document.body.appendChild(btn);
+  const showState = () => { btn.classList.toggle("paused", !snowing); btn.setAttribute("aria-pressed", String(snowing)); };
+  try { if (localStorage.getItem(KEY) === "off") snowing = false; } catch (e) {}
+  showState();
 
-  const showSnowState = () => {
-    snowBtn.classList.toggle("paused", !snowing);
-    snowBtn.setAttribute("aria-pressed", snowing);
-  };
-  try { if (localStorage.getItem("kbc-snow") === "off") snowing = false; } catch (e) {}
-  showSnowState();
-
-  let rafId = null;
-  let prev = performance.now();
-
-  function ensureLoop() {
-    if (rafId !== null || document.hidden || !snowing) return;
-    prev = performance.now();
-    rafId = requestAnimationFrame(frame);
-  }
-
-  snowBtn.addEventListener("click", () => {
-    snowing = !snowing;
-    try { localStorage.setItem("kbc-snow", snowing ? "on" : "off"); } catch (e) {}
-    showSnowState();
-    if (snowing) {
-      ensureLoop();
-    } else if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-      ctx.clearRect(0, 0, W, H);
-    } else {
-      ctx.clearRect(0, 0, W, H);
-    }
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    } else if (!document.hidden && snowing) {
-      ensureLoop();
-    }
-  });
-
+  let raf = null, prev = performance.now();
   function frame(now) {
-    rafId = null;
-    if (document.hidden || !snowing) {
-      ctx.clearRect(0, 0, W, H);
-      return;
-    }
+    raf = null;
+    if (document.hidden || !snowing) { ctx.clearRect(0, 0, W, H); return; }
     const dt = Math.min((now - prev) / 16.7, 3);
     prev = now;
-    drawSnow(dt);
-    rafId = requestAnimationFrame(frame);
+    draw(dt);
+    raf = requestAnimationFrame(frame);
   }
-  ensureLoop();
+  function start() {
+    if (raf !== null || document.hidden || !snowing) return;
+    prev = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    if (raf !== null) cancelAnimationFrame(raf);
+    raf = null;
+    ctx.clearRect(0, 0, W, H);
+  }
+  btn.addEventListener("click", () => {
+    snowing = !snowing;
+    try { localStorage.setItem(KEY, snowing ? "on" : "off"); } catch (e) {}
+    showState();
+    snowing ? start() : stop();
+  });
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+
+  // If the tab stays open past the end date, stop snowing then too
+  setTimeout(() => { stop(); cleanup(); }, maxDelay(SNOW_END.getTime()));
+
+  // Start after the page has painted so snow never delays loading
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 600));
+  if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
 })();

@@ -6,14 +6,22 @@
   <title>Kondackal Boat Club</title>
   
   <meta name="theme-color" content="#030816">
-  <link rel="preload" as="image" href="assets/kbc-logo.png?v=2">
+  <meta name="description" content="Kondackal Boat Club, Nadubhagom, Champakulam: official Vallam Kali (snake boat) racing team of Kerala. Races, team, gallery and kit store.">
+  <link rel="icon" type="image/png" href="assets/kbc-logo-nav.png?v=2">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <!-- Preload the three fonts used above the fold so text never flashes or jumps -->
+  <link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/noto-sans-malayalam-malayalam-600-normal.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/kbc-logo.png?v=3" fetchpriority="high">
   
   <!-- Font Awesome 6.5.2 (Enterprise Brand Icons) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css?v=5.8">
-  <link rel="stylesheet" href="site-fixes.css?v=2">
+  <link rel="stylesheet" href="site-fixes.css?v=4">
 </head>
 <body>
 
@@ -31,15 +39,10 @@
     <!-- HEADER (Sticky/Fixed outside scroll container so it stays across viewports) -->
     <header class="header anim-slide-down">
       <div class="header-container">
-        <!-- Festive Snow Cap & Snowflakes on Navbar -->
-        <div class="nav-snow-cap" aria-hidden="true"></div>
-        <span class="nav-snow-flake flake-left" aria-hidden="true">❄</span>
-        <span class="nav-snow-flake flake-mid" aria-hidden="true">❄</span>
-        <span class="nav-snow-flake flake-right" aria-hidden="true">❄</span>
 
         <!-- Logo -->
         <a href="#hero-section" class="logo-btn" aria-label="KBC Logo">
-          <img src="assets/kbc-logo-nav.png?v=1" alt="Kondackal Boat Club Logo" class="logo-img" width="56" height="56" decoding="sync" fetchpriority="high">
+          <img src="assets/kbc-logo-nav.png?v=2" alt="Kondackal Boat Club Logo" class="logo-img" width="56" height="56" decoding="sync" fetchpriority="high">
         </a>
 
         <!-- Nav Pill (Desktop - 8 items) -->
@@ -118,6 +121,11 @@
           <div class="trust-pill">
             <span class="trust-text">Kondackal Boat Club &bull; Nadubhagom</span>
           </div>
+        </div>
+
+        <!-- Club crest (in the HTML so the page does not jump while loading) -->
+        <div class="hero-crest-wrapper anim">
+          <img class="hero-badge" src="assets/kbc-logo.png?v=3" alt="Kondackal Boat Club crest, established 2024" width="422" height="520" decoding="async" fetchpriority="high">
         </div>
 
         <!-- Headline -->
@@ -805,7 +813,7 @@
                 <div class="archive-text-col">
                   <h4 class="archive-title">Previous Years' Racing Archive &bull; മുൻകാല വിജയ ചരിത്രം</h4>
                   <p class="archive-desc">
-                    കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബിന്റെ മുൻകാല വള്ളംകളി വിജയങ്ങളും കപ്പ് നേട്ടങ്ങളും ഇവിടെ ചേർക്കാം.
+                    കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബിന്റെ മുൻകാല വള്ളംകളി വിജയങ്ങളും കപ്പ് നേട്ടങ്ങളും.
                     (Established 2024 &bull; Nadubhagom / Champakulam, Alappuzha)
                   </p>
                 </div>
@@ -814,35 +822,174 @@
               <!-- Previous Years Grid Slots -->
               <div class="archive-seasons-grid">
                 <!-- 2025 Season Card -->
-                <div class="archive-season-card">
+                <div class="archive-season-card archive-season-populated">
                   <div class="season-card-top">
                     <span class="season-year-tag">2025 Season</span>
-                    <span class="season-status-pill"><i class="fa-solid fa-hourglass-half"></i> Archive Ready</span>
+                    <span class="season-status-pill inaugural"><i class="fa-solid fa-trophy"></i> 11 Races &bull; 100% Podium</span>
                   </div>
-                  <h5 class="season-heading">2025 വള്ളംകളി സീസൺ നേട്ടങ്ങൾ</h5>
-                  <p class="season-body">
-                    ചാമ്പ്യൻസ് ബോട്ട് ലീഗ് (CBL), കന്നേറ്റി, കരുമാടി, നെഹ്റു ട്രോഫി ഉൾപ്പെടെയുള്ള 2025 സീസണിലെ മത്സര ഫലങ്ങൾ ഉടൻ ചേർക്കാം.
-                  </p>
-                  <div class="season-action-hint">
-                    <i class="fa-solid fa-circle-plus"></i>
-                    <span>Ready to add 2025 races & trophies</span>
+                  <h5 class="season-heading">2025 സീസണിലെ മത്സര നേട്ടങ്ങൾ</h5>
+                  <div class="archive-medal-summary">
+                    <span class="archive-summary-pill gold"><i class="fa-solid fa-trophy" aria-hidden="true"></i> 6 Wins</span>
+                    <span class="archive-summary-pill silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 5 Runners-Up</span>
                   </div>
+                  <ul class="archive-race-list">
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">ചമ്പക്കുളം മൂലം ജലോത്സവം</span>
+                        <span class="archive-race-en">Champakulam Moolam Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">നെഹ്റു ട്രോഫി BOAT RACE</span>
+                        <span class="archive-race-en">Nehru Trophy Boat Race</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">മാന്നാർ മഹാത്മാ ഗാന്ധി ജലോത്സവം</span>
+                        <span class="archive-race-en">Mannar Mahatma Gandhi Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">ആനപ്രമ്പാൽ ജലോത്സവം</span>
+                        <span class="archive-race-en">Anaprampal Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">സന്തോഷ് ട്രോഫി ജലോത്സവം വാഴക്കൂട്ടം</span>
+                        <span class="archive-race-en">Santhosh Trophy Jalolsavam, Vazhakkootam</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">അരിതോട് ജലോത്സവം</span>
+                        <span class="archive-race-en">Arithodu Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">നീരീറ്റുപുറം പമ്പ ജനകീയ ജലോത്സവം</span>
+                        <span class="archive-race-en">Neerettupuram Pampa Janakiya Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">മകം ജലോത്സവം എടത്വ</span>
+                        <span class="archive-race-en">Makam Jalolsavam, Edathua</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">അമർ ജവാൻ ട്രോഫി ജലോത്സവം പച്ച</span>
+                        <span class="archive-race-en">Amar Jawan Trophy Jalolsavam, Pacha</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">താഴത്തങ്ങാടി ജലോത്സവം</span>
+                        <span class="archive-race-en">Thazhathangadi Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">കൈതത്തോട് ജലോത്സവം</span>
+                        <span class="archive-race-en">Kaithathodu Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                  </ul>
                 </div>
 
                 <!-- 2024 Inaugural Season Card -->
-                <div class="archive-season-card">
+                <div class="archive-season-card archive-season-populated">
                   <div class="season-card-top">
                     <span class="season-year-tag">2024 Season</span>
-                    <span class="season-status-pill inaugural"><i class="fa-solid fa-star"></i> Foundation Year</span>
+                    <span class="season-status-pill inaugural"><i class="fa-solid fa-star"></i> Foundation Year &bull; 9 Races</span>
                   </div>
-                  <h5 class="season-heading">2024 സ്ഥാപക വർഷ നേട്ടങ്ങൾ</h5>
-                  <p class="season-body">
-                    2024-ൽ കൊണ്ടാക്കൽ ബോട്ട് ക്ലബ്ബിന്റെ തുടക്കവും കന്നി മത്സരങ്ങളിലെ ശ്രദ്ധേയമായ പ്രകടനങ്ങളും ചരിത്ര നേട്ടങ്ങളും.
-                  </p>
-                  <div class="season-action-hint">
-                    <i class="fa-solid fa-circle-plus"></i>
-                    <span>Ready to add 2024 inaugural records</span>
+                  <h5 class="season-heading">2024 സീസണിലെ മത്സര നേട്ടങ്ങൾ</h5>
+                  <div class="archive-medal-summary">
+                    <span class="archive-summary-pill gold"><i class="fa-solid fa-trophy" aria-hidden="true"></i> 4 Wins + 1 Heats 1st</span>
+                    <span class="archive-summary-pill silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 3 Runners-Up</span>
+                    <span class="archive-summary-pill bronze"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1 Third Place</span>
                   </div>
+                  <ul class="archive-race-list">
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">കരുമാടി കുട്ടൻ ജലോത്സവം, കരുമാടി</span>
+                        <span class="archive-race-en">Karumadi Kuttan Jalolsavam, Karumadi</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">മഹാത്മാ ട്രോഫി ജലോത്സവം, മാന്നാർ</span>
+                        <span class="archive-race-en">Mahatma Trophy Jalolsavam, Mannar</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">കൈതത്തോട് ജലോത്സവം</span>
+                        <span class="archive-race-en">Kaithathodu Jalolsavam</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">പമ്പാ ജലോത്സവം, നീരേറ്റുപുറം</span>
+                        <span class="archive-race-en">Pampa Jalolsavam, Neerettupuram</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">ഉത്രാടം തിരുനാൾ പമ്പാ ജലോത്സവം K C മാമൻ മാപ്പിള ട്രോഫി, നീരേറ്റുപുറം</span>
+                        <span class="archive-race-en">Uthradam Thirunal Pampa Jalolsavam K.C. Mammen Mappilai Trophy</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">നെഹ്റു ട്രോഫി</span>
+                        <span class="archive-race-en">Nehru Trophy Boat Race (Heats)</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st (Heats)</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">മകം ജലോത്സവം, എടത്വ</span>
+                        <span class="archive-race-en">Makam Jalolsavam, Edathua</span>
+                      </div>
+                      <span class="archive-medal-badge gold"><i class="fa-solid fa-medal" aria-hidden="true"></i> 1st</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">ശ്രീ നാരായണ എവറോളിങ് ട്രോഫി ജലോത്സവം, ആനപ്രമ്പാൽ</span>
+                        <span class="archive-race-en">Sree Narayana Ever Rolling Trophy Jalolsavam, Anaprampal</span>
+                      </div>
+                      <span class="archive-medal-badge silver"><i class="fa-solid fa-medal" aria-hidden="true"></i> 2nd</span>
+                    </li>
+                    <li class="archive-race-row">
+                      <div class="archive-race-info">
+                        <span class="archive-race-ml">താഴത്തങ്ങാടി ജലോത്സവം, കോട്ടയം</span>
+                        <span class="archive-race-en">Thazhathangadi Jalolsavam, Kottayam</span>
+                      </div>
+                      <span class="archive-medal-badge bronze"><i class="fa-solid fa-medal" aria-hidden="true"></i> 3rd</span>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -985,10 +1132,6 @@
 
             <div class="squad-stats-strip">
               <div class="squad-stat-box">
-                <strong id="squad-total-count">70</strong>
-                <span>Players</span>
-              </div>
-              <div class="squad-stat-box">
                 <strong>2026&ndash;27</strong>
                 <span>Season</span>
               </div>
@@ -1016,7 +1159,6 @@
           <div class="squad-toolbar-title">
             <i class="fa-solid fa-users"></i>
             <span>Our Players (A&ndash;Z)</span>
-            <span class="squad-showing-pill" id="squad-showing-pill">Showing 12 of 70</span>
           </div>
           <div class="squad-filter-group" role="tablist" aria-label="Filter players by role">
             <button type="button" class="squad-filter-btn active" data-squad-filter="all">All Players</button>
@@ -1548,9 +1690,9 @@
   </div>
 
   <!-- Custom Scripts -->
-  <script src="squad-data.js?v=2" defer></script>
-  <script src="main.js?v=5.9" defer></script>
-  <script src="ui.js?v=5.2" defer></script>
-  <script src="snow.js?v=6.9" defer></script>
+  <script src="squad-data.js?v=3" defer></script>
+  <script src="main.js?v=6.1" defer></script>
+  <script src="ui.js?v=6.0" defer></script>
+  <script src="snow.js?v=7.0" defer></script>
 </body>
 </html>

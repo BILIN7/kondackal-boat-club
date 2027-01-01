@@ -585,7 +585,16 @@ document.addEventListener("DOMContentLoaded", () => {
       alt: "KBC team celebrating championship victory",
       title: "Championship Glory",
       desc: "Celebrating hard-fought victory with the prestigious season trophy"
-    }
+    },
+    ...Array.from({ length: 10 }, (_, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      return {
+        src: `assets/gallery/2026/kbc-2026-${num}.webp`,
+        alt: `Kondackal Boat Club 2026 season moment #${i + 13}`,
+        title: `2026 Season Photo ${i + 13}`,
+        pos: "center 30%"
+      };
+    })
   ];
 
   // Store Jerseys Posters List
@@ -1140,13 +1149,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = filtered.length;
     const showing = Math.min(visibleSquadCount, total);
 
-    if (squadTotalCount) {
-      squadTotalCount.textContent = String(allSquadPlayers.length);
-    }
-    if (squadShowingPill) {
-      squadShowingPill.textContent = `Showing ${showing} of ${total}`;
-    }
-
     const modalList = currentSquadFilter === "all"
       ? fullSquadDeck
       : filtered.map((p) => ({ src: p.src, alt: p.alt, title: `${p.name} • ${p.role}` }));
@@ -1183,8 +1185,7 @@ document.addEventListener("DOMContentLoaded", () => {
       squadLoadMoreBtn.style.display = hasMore ? "flex" : "none";
       squadCollapseBtn.classList.toggle("hidden", !canCollapse);
       if (hasMore && squadMoreText && squadMoreBadge) {
-        const remaining = total - showing;
-        squadMoreText.textContent = `Show More Players (${remaining} remaining)`;
+        squadMoreText.textContent = "Show More Players";
         squadMoreBadge.textContent = "Show All";
       }
       squadMoreWrap.style.display = (hasMore || canCollapse) ? "flex" : "none";

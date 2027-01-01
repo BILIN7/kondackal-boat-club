@@ -1,26 +1,20 @@
-// Extra UI effects. Load after main.js.
+// KBC extra UI. Load after main.js (deferred).
 document.addEventListener("DOMContentLoaded", () => {
-  // Club crest: crisp dedicated nav logo, full-res hero crest & browser tab
-  const crest = "assets/kbc-logo.png?v=2";
-  const navCrest = "assets/kbc-logo-nav.png?v=1";
-  const logo = document.querySelector(".logo-img");
-  if (logo && !logo.getAttribute("src")?.includes("kbc-logo-nav.png")) {
-    logo.src = navCrest;
-  }
+  // Browser-tab icon (small, cached file)
+  const icon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(document.createElement("link"));
+  icon.rel = "icon";
+  icon.href = "assets/kbc-logo-nav.png?v=2";
+
+  // Hero crest normally lives in index.html. Only build it if it is missing.
   const headline = document.querySelector(".headline");
   if (headline && !document.querySelector(".hero-crest-wrapper")) {
     headline.insertAdjacentHTML(
       "beforebegin",
-      `<div class="hero-crest-wrapper anim">
-        <img class="hero-badge" src="${crest}" alt="Kondackal Boat Club crest, established 2024">
-      </div>`
+      `<div class="hero-crest-wrapper"><img class="hero-badge" src="assets/kbc-logo.png?v=3" width="422" height="520" alt="Kondackal Boat Club crest, established 2024"></div>`
     );
   }
-  const icon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(document.createElement("link"));
-  icon.rel = "icon";
-  icon.href = crest;
 
-  // styles.css pins the boat to the middle on phones; keep it following the race
+  // Phones pin the boat to the middle in styles.css; keep it following the race
   const boat = document.getElementById("snake-boat");
   if (boat) {
     let target = boat.style.left;
@@ -33,21 +27,28 @@ document.addEventListener("DOMContentLoaded", () => {
     new MutationObserver(apply).observe(boat, { attributes: true, attributeFilter: ["style"] });
   }
 
-  // "Join Club" & "Collab with Club" buttons open WhatsApp
-  const joinUrl =
-    "https://wa.me/919746952684?text=" +
-    encodeURIComponent("Hi Kondackal Boat Club, I would like to join the club as a rower/member.");
-  const collabUrl =
-    "https://wa.me/919746952684?text=" +
-    encodeURIComponent("Hi Kondackal Boat Club, I would like to collaborate / partner / sponsor with the club.");
+  // Join + Collab buttons open WhatsApp
+  const wa = (text) => "https://wa.me/919746952684?text=" + encodeURIComponent(text);
+  const joinUrl = wa("Hi Kondackal Boat Club, I would like to join the club as a rower/member.");
+  const collabUrl = wa("Hi Kondackal Boat Club, I would like to collaborate / partner / sponsor with the club.");
+  document.querySelectorAll(".sign-in-btn, .mobile-sign-in-btn, #join-club-btn, #mobile-join-btn")
+    .forEach((b) => b.addEventListener("click", () => window.open(joinUrl, "_blank", "noopener")));
+  document.querySelectorAll(".collab-btn, .mobile-collab-btn, #collab-club-btn, #mobile-collab-btn")
+    .forEach((b) => b.addEventListener("click", () => window.open(collabUrl, "_blank", "noopener")));
 
-  document.querySelectorAll(".sign-in-btn, .mobile-sign-in-btn, #join-club-btn, #mobile-join-btn").forEach((btn) => {
-    btn.addEventListener("click", () => window.open(joinUrl, "_blank", "noopener"));
-  });
-
-  document.querySelectorAll(".collab-btn, .mobile-collab-btn, #collab-club-btn, #mobile-collab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => window.open(collabUrl, "_blank", "noopener"));
-  });
+  // Background video: skip it on data-saver, slow networks and reduced-motion (saves MBs on phones)
+  const video = document.querySelector(".bg-video");
+  if (video) {
+    const net = navigator.connection || {};
+    const slow = net.saveData || /(^|-)2g$/.test(net.effectiveType || "");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (slow || still) {
+      video.pause();
+      video.removeAttribute("autoplay");
+      video.querySelectorAll("source").forEach((s) => s.remove());
+      video.load();
+    }
+  }
 
   // Cards rise in as they scroll into view
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,9 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.15 });
-
-    document
-      .querySelectorAll(".gallery-item, .store-card, .contact-info-item, .leader-chip")
+    document.querySelectorAll(".gallery-item, .store-card, .contact-info-item, .leader-chip, .archive-season-card")
       .forEach((el) => observer.observe(el));
   }
 });

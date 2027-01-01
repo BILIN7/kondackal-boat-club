@@ -1,10 +1,10 @@
-/* KBC Christmas layer. Loaded by snow.js after styles.css. */
+/* KBC New Year 2027 + Snow layer. Loaded by snow.js after styles.css. */
 
-/* ---- Navbar: clean spacing, scalloped snow cap on top, fairy lights below ---- */
+/* ---- Navbar: New Year 2027 golden accents, snow cap on top, champagne lights below ---- */
 .header {
   height: auto !important;
-  min-height: 82px !important;
-  padding-top: max(12px, env(safe-area-inset-top, 0px)) !important;
+  min-height: 86px !important;
+  padding-top: max(14px, env(safe-area-inset-top, 0px)) !important;
   padding-bottom: 6px !important;
   align-items: center !important;
 }
@@ -12,6 +12,8 @@
   position: relative;
   overflow: visible !important;
   border-radius: 14px !important;
+  border: 1px solid rgba(243, 210, 122, 0.35) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(243, 210, 122, 0.16) !important;
 }
 .nav-snow-cap {
   position: absolute !important;
@@ -27,13 +29,38 @@
 }
 .nav-snow-flake { font-size: 13px; top: auto !important; bottom: -8px; z-index: 4; }
 .nav-snow-flake.flake-mid { display: none; }
-.xmas-lights { position: absolute; left: 22px; right: 22px; top: calc(100% - 1px); display: flex; justify-content: space-between; border-top: 1px solid #2f6b45; pointer-events: none; }
-.xmas-lights i { width: 6px; height: 10px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; background: var(--c); box-shadow: 0 0 9px 2px var(--c); animation: xmas-blink 1.6s ease-in-out infinite alternate; }
-.xmas-lights i:nth-child(4n+1) { --c: #ff4d5e; }
-.xmas-lights i:nth-child(4n+2) { --c: #ffd966; animation-delay: .4s; }
-.xmas-lights i:nth-child(4n+3) { --c: #4ade80; animation-delay: .8s; }
-.xmas-lights i:nth-child(4n)   { --c: #6ea8ff; animation-delay: 1.2s; }
-@keyframes xmas-blink { from { opacity: .35; } to { opacity: 1; } }
+
+/* New Year 2027 Top Pill Badge on Navbar */
+.ny-nav-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3d27a 0%, #fff4c8 50%, #d4af37 100%);
+  color: #050c1e;
+  font: 800 10.5px/1.4 var(--font-sans, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 12px rgba(243, 210, 122, 0.45);
+}
+
+/* New Year Champagne & Starlight Twinkling Lights */
+.ny-lights { position: absolute; left: 22px; right: 22px; top: calc(100% - 1px); display: flex; justify-content: space-between; border-top: 1px solid rgba(212, 175, 55, 0.75); pointer-events: none; }
+.ny-lights i { width: 6px; height: 10px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; background: var(--c); box-shadow: 0 0 9px 2px var(--c); animation: ny-sparkle 1.5s ease-in-out infinite alternate; }
+.ny-lights i:nth-child(4n+1) { --c: #ffd966; }
+.ny-lights i:nth-child(4n+2) { --c: #fff8e7; animation-delay: .35s; }
+.ny-lights i:nth-child(4n+3) { --c: #fbbf24; animation-delay: .7s; }
+.ny-lights i:nth-child(4n)   { --c: #e2e8f0; animation-delay: 1.05s; }
+@keyframes ny-sparkle { from { opacity: .35; transform: scale(0.9); } to { opacity: 1; transform: scale(1.08); } }
 
 /* Keep Join + Collab from squeezing the 8-item menu */
 .auth-wrapper .sign-in-btn, .auth-wrapper .collab-btn { height: 38px; padding: 0 11px; font-size: 11.5px; }
@@ -47,20 +74,6 @@
   .burger-btn { display: flex; }
 }
 .mobile-menu { max-height: calc(100dvh - 100px); overflow-y: auto; }
-
-/* ---- Holiday banner ---- */
-.festive-wish-banner {
-  display: block; width: min(640px, 100%); margin: 14px auto; padding: 16px 20px 14px; overflow: visible;
-  background: linear-gradient(180deg, #a3182b, #6f0d1d); border: 2px solid #f3d27a; border-radius: 14px;
-  outline: 1px dashed rgba(255,235,180,.55); outline-offset: -7px; box-shadow: 0 14px 34px rgba(0,0,0,.45);
-}
-.festive-wish-banner::before {
-  content: ""; position: absolute; left: 8px; right: 8px; top: -9px; width: auto; height: 15px; transform: none; animation: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='15'%3E%3Cpath fill='%23fff' d='M0 8Q10 0 22 6Q34 1 46 7Q58 0 70 6Q82 2 90 8Q82 12 74 9Q71 15 67 9Q50 12 36 9Q26 11 18 9Q15 14 12 9Z'/%3E%3C/svg%3E") repeat-x;
-}
-.xmas-wish-title { font: 700 clamp(17px, 2.4vw, 26px)/1.25 var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .04em; color: #fff7e0; text-wrap: balance; }
-.xmas-wish-ml { margin-top: 4px; font: 600 clamp(12px, 1.4vw, 15px)/1.6 "Anek Malayalam", sans-serif; color: #ffe29a; text-wrap: balance; }
-.xmas-countdown { display: inline-block; margin-top: 8px; padding: 3px 14px; border-radius: 999px; background: #fff7e0; color: #7a0f1f; font: 700 12px/1.7 var(--font-sans, sans-serif); }
 
 /* ---- Logo & Crest High Clarity and Size Tuning ---- */
 .logo-btn {
@@ -121,12 +134,13 @@
   .logo-btn { width: 46px !important; height: 46px !important; }
   .hero-badge { height: clamp(118px, 22vh, 175px) !important; }
   .nav-snow-cap { left: 10px !important; right: 10px !important; }
+  .ny-nav-badge { font-size: 9.5px; padding: 2px 9px; top: -11px; }
   #hero-section { padding-bottom: 76px; }
   #hero-section .headline { font-size: 13vw; }
   .xmas-controls .snow-toggle-btn span { display: none; }
   .xmas-controls .snow-toggle-btn { width: 42px; height: 42px; padding: 0; justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { .xmas-lights i { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ny-lights i { animation: none; opacity: 1; } }
 @media (min-width: 901px) {
   #hero-section { padding-top: 96px; padding-bottom: 14px; }
   .hero-badge { height: clamp(155px, 23vh, 240px) !important; }

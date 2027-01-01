@@ -19,6 +19,7 @@ jobs:
           node --check squad-data.js
           node --check main.js
           node --check ui.js
+          node --check snow.js
       - name: Verify referenced fonts and squad assets exist
         run: |
           python3 - <<'EOF'
@@ -29,5 +30,8 @@ jobs:
           assert os.path.exists("assets/squad/cover.webp"), "Missing cover.webp"
           for item in json.load(open("assets/squad/manifest.json", encoding="utf-8")):
               assert os.path.exists(item["src"]), f"Missing squad card: {item['src']}"
+          squad_js = open("squad-data.js", encoding="utf-8").read()
+          for src in re.findall(r'"src":\s*"([^"]+)"', squad_js):
+              assert os.path.exists(src), f"Missing squad-data asset: {src}"
           print("All checks passed.")
           EOF

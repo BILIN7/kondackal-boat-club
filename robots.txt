@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kondackal-boat-club.vercel.app/sitemap.xml

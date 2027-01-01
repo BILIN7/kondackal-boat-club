@@ -257,25 +257,6 @@ body { line-height: 1.55; }
 }
 
 
-/* ==========================================================================
-   NEW YEAR 2027 NAVBAR (only while snow.js adds .ny-theme, gone after 31 Jan)
-   ========================================================================== */
-.ny-theme .header-container { border-color: rgba(243, 210, 122, 0.75); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(243, 210, 122, 0.12), 0 0 22px rgba(243, 210, 122, 0.14); }
-.ny-theme .header-container:hover { border-color: #f3d27a; }
-.ny-theme .logo-btn::after { color: #f6dd93; }
-.ny-theme .nav-link:hover { color: #f6dd93; background: rgba(243, 210, 122, 0.1); }
-.ny-theme .nav-link.active { background: linear-gradient(135deg, #f6dd93, #e9c46a); color: #1a1405; }
-.ny-theme .auth-wrapper .sign-in-btn { background: linear-gradient(135deg, #f6dd93, #e9c46a); box-shadow: 0 4px 0 #a98a2c; }
-/* little gold tab hanging under the bar */
-.ny-theme .header-container::after {
-  content: "\2726  HAPPY NEW YEAR 2027  \2726"; position: absolute; left: 50%; top: calc(100% - 1px); transform: translateX(-50%);
-  padding: 2px 16px 3px; border-radius: 0 0 10px 10px; white-space: nowrap; pointer-events: none;
-  font-family: var(--font-display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.16em; color: #1a1405;
-  background: linear-gradient(135deg, #f6dd93, #e9c46a 55%, #f6dd93); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-}
-@media (max-width: 720px) { .ny-theme .header-container::after { font-size: 11px; letter-spacing: 0.12em; padding: 1px 12px 2px; } }
-@media (max-width: 1100px) { .ny-theme .burger-btn { border-color: rgba(243, 210, 122, 0.6); } }
-
 /* ---------- New Year wish card (snow.js adds it, and removes it after 31 Jan) ---------- */
 .ny-wish {
   position: relative; margin: 16px auto 0; padding: 10px 22px 11px; width: fit-content; max-width: min(560px, 100%); text-align: center;

@@ -377,6 +377,13 @@ window.KBC_SQUAD_CARDS = [
     "alt": "Leo Varghese - Thaanathattu | Kondackal Boat Club"
   },
   {
+    "src": "assets/squad/cards/squad-libin-joseph.webp",
+    "name": "Libin Joseph",
+    "role": "Executive",
+    "group": "leaders",
+    "alt": "Libin Joseph - Executive | Kondackal Boat Club"
+  },
+  {
     "src": "assets/squad/cards/squad-40.webp",
     "name": "Linoj Varghese",
     "role": "Back Engine",

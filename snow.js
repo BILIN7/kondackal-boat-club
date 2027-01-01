@@ -11,13 +11,13 @@
   const root = document.documentElement;
   const maxDelay = (t) => Math.max(0, Math.min(t - Date.now(), 2147483000));
 
-  /* ---------- New Year wish card + gold navbar (until 31 Jan) ---------- */
+  /* ---------- New Year wish card (until 31 Jan) ---------- */
   const removeWish = () => {
     root.classList.remove("ny-theme");
     document.querySelectorAll(".ny-wish").forEach((n) => n.remove());
   };
   if (Date.now() < WISH_END.getTime()) {
-    root.classList.add("ny-theme");
+    root.classList.remove("ny-theme");
     const anchor = document.querySelector("#hero-section .cta-group");
     if (anchor && !document.querySelector(".ny-wish")) {
       const wish = document.createElement("div");
